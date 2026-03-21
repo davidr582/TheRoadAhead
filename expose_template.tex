@@ -1,0 +1,136 @@
+\documentclass[english,exposee,master]{i1thesis}
+
+\usepackage{subcaption}
+\usepackage{verbatim}
+
+\newlist{researchquestions}{enumerate}{1}
+\setlist[researchquestions]{label*=\textbf{RQ\arabic*:}}
+
+% Acronym
+\usepackage[nolist]{acronym}
+
+\acrodef{AUX}{Auxiliary}
+\acrodef{BSI}{Federal Office for Information Security}
+\acrodef{CAN}{Controller Area Network}
+\acrodef{CCAM}{Cooperative, Connected and Automated Mobility}
+\acrodef{CD}{Compact Disc}
+\acrodef{DAB}{Digital Audio Broadcasting}
+\acrodef{DoS}{Denial-of-Service}
+\acrodef{DVD}{Digital Versatile Disc}
+\acrodef{EU}{European Union}
+\acrodef{ECUs}{Electronic Control Units}
+\acrodef{GPS}{Global Positioning System}
+\acrodef{IDS}{Intrusion Detection System}
+\acrodef{IPS}{Intrusion Prevention System}
+\acrodef{IT}{Information Technology}
+\acrodef{LiDAR}{Light Detection and Ranging}
+\acrodef{LIN}{Local Interconnect Network}
+\acrodef{MOST}{Media Oriented System Transport}
+\acrodef{OBD}{On-Board Diagnostics}
+\acrodef{OEM}{Original Equipment Manufacturer}
+\acrodef{OTA}{Over-the-Air}
+\acrodef{Radar}{Radio Detection and Ranging}
+\acrodef{RDS}{Radio Data System}
+\acrodef{RQ}{Research Questions}
+\acrodef{SIEM}{Security Information and Event Management}
+\acrodef{SOC}{Security Operations Center}
+\acrodef{TCU}{Telematics Control Unit}
+\acrodef{TPMS}{Tire Pressure Monitoring System}
+\acrodef{USB}{Universal Serial Bus}
+\acrodef{VSOC}{Vehicle Security Operations Center}
+\acrodef{V2X}{Vehicle-to-Everything}
+\acrodef{WLAN}{Wireless Local Area Network}
+
+
+%\addbibresource{references.bib}
+
+\def\theauthor{David Roppelt}
+\def\theadvisor{Jenny Hofbauer, Dr.-Ing. Kevin Mayer}
+
+% It's possible to insert multiple advisors or examiners:
+%\def\theadvisor{Some guy, M.Sc., \\ & Some other guy, M.Sc}
+% In this case, you should also pluralize the "Advisor" text:
+%\def\textadvisor{Advisors}
+
+\def\theexaminer{Prof. Dr.-Ing. Felix Freiling}
+%\def\theexaminer{Prof. Dr.-Ing. Michael Tielemann}
+%\def\theexaminer{PD Dr.-Ing. Christian Riess}
+%\def\theexaminer{PD Dr. Zinaida Benenson}
+\def\thetitle{The Road Ahead: Supply Chain Cyber Attacks in Modern Vehicles}
+\def\theplace{Erlangen}
+\def\thedate{January 12, 2026}
+%\def\thedate{\today}
+
+\begin{document}
+
+\makethetitle
+
+\section{Motivation}
+\label{sec:motivation}
+
+% \Blindtext[1] generates a dummy text. [1] means there is one paragraph, [2] 2 paragrahs, and so on
+
+% Why will this thesis be the most interesting and most relevant of the last
+% few years?
+
+
+\section{Problem Statement}
+\label{sec:problemstatement}
+
+% What exactly is the problem you intend to solve? What is the concrete challege,
+% what is to be done?
+
+\section{Related Work}
+\label{sec:relatedwork}
+
+% Which existing work is concerned with the same or a similar topic? How are they different from yours?
+
+%The related work section examines existing approaches and clarifies the relationship between key concepts, supporting the reader's background understanding of automotive cyberthreat detection.
+
+
+\section{Concrete Goals}
+\label{sec:concretegoals}
+
+% How _exactly_ do you plan to do the work? What single to do items and steps
+% are there?
+
+
+\section{Roadmap}
+\label{sec:roadmap}
+
+% What do you want to do at which time in the 5 (bachelor's) months of time?
+
+\begin{comment}
+for reference cite via \autocite{DBLP:conf/sp/FratantonioQCL17}
+to automatically include the authors' names via \textcite{DBLP:conf/sp/FratantonioQCL17}
+Referencing via \Cref{sec:motivation}
+Footnotes via \footnote{via the footnote command.}
+use ~ to have it in the same line as the last word
+
+English quotations: ``like this''
+or \textquote{like this}.
+
+% indicate, show, demonstrate, reveal, ...
+
+
+Code in a Figure is depicted in \Cref{fig:test}. 
+
+\begin{figure}
+    \begin{center}
+    \begin{lstlisting}[language=Python]
+#I am a comment
+
+def just_for_testing(derp):
+    return "test"
+    \end{lstlisting}
+    \end{center}
+    \caption{I am a caption.}
+    \label{fig:test}
+\end{figure}
+\end{comment}
+
+
+%\printbibliography
+\makebib
+
+\end{document}
