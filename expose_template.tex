@@ -72,6 +72,14 @@
 
 % Why will this thesis be the most interesting and most relevant of the last
 % few years?
+\begin{itemize}
+    \item Entwicklung des Autos über die Zeit: ECU basierte Systeme -> Connected Car -> Software Defined Vehicle
+    \begin{itemize}
+        \item fast alle technische Innovationen werden mit Hilfe von elektronischen Bauteilen erreicht
+        \item Anzahl der ECUs steigt/stieg rapide und damit auch die verwendete Software, mittlerweile shift zu centralized computing architectures -> gleiche/geringere Anzahl an ECUs, dennoch höhere Softwarekomplexität
+        \item SBOM Größe bzw. Anzahl third-party software/vendors steigt -> damit auch potentielle Angriffsmöglichkeiten
+    \end{itemize}
+\end{itemize}
 
 
 \section{Problem Statement}
@@ -79,6 +87,12 @@
 
 % What exactly is the problem you intend to solve? What is the concrete challege,
 % what is to be done?
+\begin{itemize}
+    \item Zunehmende Software Komplexität in Fahrzeugen -> steigende Angriffsfläche
+    \item hochgradig verteilte supply chain (OEM, tier 1, tier 2, zulieferer) -> geringe Transparenz über enthaltene Software Komponenten
+    \item indirekter Angriff auf Fahrzeuge über supply chain attacks
+    \item Dynamik moderner Fahrzeugsoftware (z.B. OTA updates)
+\end{itemize}
 
 \section{Related Work}
 \label{sec:relatedwork}
@@ -86,6 +100,15 @@
 % Which existing work is concerned with the same or a similar topic? How are they different from yours?
 
 %The related work section examines existing approaches and clarifies the relationship between key concepts, supporting the reader's background understanding of automotive cyberthreat detection.
+Overview of cyber security risks in globalized supply chains, (general, not automotive exclusive) \autocite{Pandey.2020}
+
+Overview of cyber security attacks to modern vehicular systems \autocite{L.Pan.2017}
+
+Strategies for protecting IT supply chains against cybersecurity threats (general, not automotive exclusive) \autocite{Adenekan.2024}
+
+Software Defined Vehicle \autocite{Liu.2022}
+
+ISO/SAE 21434 \autocite{KHALIL2025104015}
 
 
 \section{Concrete Goals}
@@ -93,12 +116,22 @@
 
 % How _exactly_ do you plan to do the work? What single to do items and steps
 % are there?
+\begin{itemize}
+    \item Current state of supply chain cyber attacks in automotive
+    \item Overview of possible supply chain cyber attacks
+    \item Protection (detection and mitigation strategies) against supply chain cyber attacks
+    \item Trends in the number of suppliers and third-party software in the automotive industry
+    \item The development and analysis of OEM SBOMs over the past few years (development and production scope)
+    \item Ich hab noch überlegt ob ich irgendeinen sinnvollen Beitrag zur Arbeit mit einer Umfrage oder Interview bei mir auf der Arbeit (e.solutions GmbH) bekomme. Evtl Interview mit dem CISO oder CEO über cyber attacks oder Cyber Sicherheitsstrategie der Firma, wenn das überhaupt firmenseitig möglich ist. Denkst du das wäre sinnvoll?
+\end{itemize}
 
 
 \section{Roadmap}
 \label{sec:roadmap}
 
 % What do you want to do at which time in the 5 (bachelor's) months of time?
+Roadmap erstellen wenn concrete goals finalisiert sind
+
 
 \begin{comment}
 for reference cite via \autocite{DBLP:conf/sp/FratantonioQCL17}
