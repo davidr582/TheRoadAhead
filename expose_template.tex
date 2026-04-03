@@ -72,16 +72,7 @@
 
 % Why will this thesis be the most interesting and most relevant of the last
 % few years?
-\begin{itemize}
-    \item Entwicklung des Autos über die Zeit: ECU basierte Systeme -> Connected Car -> Software Defined Vehicle
-    \begin{itemize}
-        \item fast alle technische Innovationen werden mit Hilfe von elektronischen Bauteilen erreicht
-        \item Anzahl der ECUs steigt/stieg rapide und damit auch die verwendete Software, mittlerweile shift zu centralized computing architectures -> gleiche/geringere Anzahl an ECUs, dennoch höhere Softwarekomplexität
-        \item SBOM Größe bzw. Anzahl third-party software/vendors steigt -> damit auch potentielle Angriffsmöglichkeiten
-    \end{itemize}
-    \item Interconnected vehicles and remote access make attacks lucrative because they can be carried out against entire fleets of vehicles
-    \item A cyberattack on a vehicle puts the lives and safety of the passengers at risk.
-\end{itemize}
+
 The automotive industry has undergone rapid technological change in recent decades. From individual Electronic Control Units (ECU) to connected vehicles and the concept of the Software-Defined Vehicle (SDV), software is now the key driver of innovation in the vehicle. Almost all modern vehicle functions, such as driver assistance systems or Over-the-Air (OTA) updates, rely on electronic components. For this reason, the number of ECUs has risen sharply over time, and with it the scope and complexity of the software in the vehicle. At the same time, the importance of third-party software and external suppliers along the automotive supply chain is growing. As a result, the Software Bill of Materials (SBOM) for a modern vehicle also includes an ever-increasing number of components and libraries. The growing reliance on externally developed software significantly increases the attack surface and makes the supply chain a major security risk. Meanwhile, increasing connectivity and the possibility of remote attacks create lucrative opportunities for attacks that could potentially target entire vehicle fleets. This significantly increases both the appeal and the potential damage caused by such attacks. A particularly critical issue here is that cyberattacks can not only cause economic damage but also endanger the safety of vehicle occupants. Given these circumstances, the study of supply chain-based cyberattacks in the automotive sector is becoming increasingly important.
 
 
@@ -90,12 +81,6 @@ The automotive industry has undergone rapid technological change in recent decad
 
 % What exactly is the problem you intend to solve? What is the concrete challege,
 % what is to be done?
-\begin{itemize}
-    \item Zunehmende Software Komplexität in Fahrzeugen -> steigende Angriffsfläche
-    \item hochgradig verteilte supply chain (OEM, tier 1, tier 2, zulieferer) -> geringe Transparenz über enthaltene Software Komponenten
-    \item indirekter Angriff auf Fahrzeuge über supply chain attacks
-    \item Dynamik moderner Fahrzeugsoftware (z.B. OTA updates)
-\end{itemize}
 
 Historically, many processes in automotive supply chain management have been based on relatively static, fragmented, and often manually maintained structures, such as spreadsheets and ad hoc documentation. These approaches are not suited to the dynamics, scalability, and security requirements of modern supply chains. Particularly in the context of growing SBOMs and increasing reliance on third-party vendors, these traditional methods no longer seem to provide sufficient control. This raises the following research questions: To what extent are traditional supply chain management approaches in the automotive industry capable of meeting the safety requirements of modern SDVs? What alternative approaches and best practices from other industries can be adapted to protect against supply chain-based cyberattacks?
 \section{Related Work}
@@ -104,15 +89,16 @@ Historically, many processes in automotive supply chain management have been bas
 % Which existing work is concerned with the same or a similar topic? How are they different from yours?
 
 %The related work section examines existing approaches and clarifies the relationship between key concepts, supporting the reader's background understanding of automotive cyberthreat detection.
-Overview of cyber security risks in globalized supply chains, (general, not automotive exclusive) \autocite{Pandey.2020}
 
-Overview of cyber security attacks to modern vehicular systems \autocite{L.Pan.2017}
+The paper by Pandey et al. \autocite{Pandey.2020} develops a conceptual framework for identifying and categorizing cyber risks in global supply chains. It distinguishes between supply, operational, and demand risks and demonstrates how digital connectivity and cyber-physical systems create new vulnerabilities. While this paper takes a cross-industry, conceptual approach to supply chain risks, this study focuses specifically on the automotive industry and modern vehicle architectures.
 
-Strategies for protecting IT supply chains against cybersecurity threats (general, not automotive exclusive) \autocite{Adenekan.2024}
+Khalil et al. \autocite{KHALIL2025104015} are developing an ontology to structure cybersecurity risk assessments in the automotive context based on ISO/SAE 21434. The goal is to reduce inconsistencies in the practical implementation of risk assessments (particularly TARA) and to establish a systematic understanding of the relationships between activities, stakeholders, and artifacts. In contrast, this work examines the broader supply chain as a point of attack, particularly the role of third-party vendors and software dependencies.
 
-Software Defined Vehicle \autocite{Liu.2022}
+Pan et al. \autocite{L.Pan.2017} analyze specific attack scenarios targeting vehicle systems, particularly the CAN bus. The paper demonstrates how attackers can manipulate critical functions by gaining access to internal vehicle networks and discusses the safety-critical consequences of such attacks for vehicles and their occupants. The key difference from this study is that it aims to analyze these vulnerabilities within the supply chain.
 
-ISO/SAE 21434 \autocite{KHALIL2025104015}
+Liu et al. \autocite{Liu.2022} describe the transition toward SDVs and analyze their impact on technologies, business models, and industrial structures. However, the necessary safety aspects are addressed only indirectly. This thesis aims to analyze these aspects.
+
+Adenekan et al. \autocite{Adenekan.2024} provide an overview of strategies for securing IT supply chains, including zero-trust models, continuous risk analysis, and the use of technologies such as AI and blockchain. However, this overview does not specifically address the automotive industry. The present study aims to establish this connection and evaluate the extent to which established strategies are applicable to the automotive industry.
 
 
 \section{Concrete Goals}
@@ -120,21 +106,18 @@ ISO/SAE 21434 \autocite{KHALIL2025104015}
 
 % How _exactly_ do you plan to do the work? What single to do items and steps
 % are there?
-\begin{itemize}
-    \item Current state of supply chain cyber attacks in automotive
-    \item Overview of possible supply chain cyber attacks
-    \item Protection (detection and mitigation strategies) against supply chain cyber attacks
-    \item Trends in the number of suppliers and third-party software in the automotive industry
-    \item The development and analysis of OEM SBOMs over the past few years (development and production scope)
-    \item Ich hab noch überlegt ob ich irgendeinen sinnvollen Beitrag zur Arbeit mit einer Umfrage oder Interview bei mir auf der Arbeit (e.solutions GmbH) bekomme. Evtl Interview mit dem CISO oder CEO über cyber attacks oder Cyber Sicherheitsstrategie der Firma, wenn das überhaupt firmenseitig möglich ist. Denkst du das wäre sinnvoll?
-\end{itemize}
+
+One objective of this thesis is to examine the current state of cyberattacks in the automotive industry and its supply chain. In addition, it aims to provide an overview of supply chain cyberattacks in the automotive sector. Building on this, detection and mitigation strategies against these attacks will be researched and evaluated. To this end, best practices from other industries will also be considered. Another objective is to analyze the development of SBOMs and third-party software within the supply chain. This will allow conclusions to be drawn regarding software complexity and the expansion of the attack surface. Finally, the development and implications of the increasing share of suppliers and third-party software in the automotive industry will be systematically analyzed. The study will examine how these trends influence the complexity and transparency of the automotive software supply chain and to what extent they facilitate new cybersecurity risks, particularly in the context of supply chain attacks. Building on this, approaches will be identified to effectively address these risks and improve the security of modern, software-defined vehicles. If possible, interviews or surveys should be conducted with an automotive supplier to gather missing information about the supply chain and attacks on it, or to validate existing findings.
 
 
 \section{Roadmap}
 \label{sec:roadmap}
 
 % What do you want to do at which time in the 5 (bachelor's) months of time?
-Roadmap erstellen wenn concrete goals finalisiert sind
+This thesis takes a structured approach to investigating supply chain cyberattacks in the automotive industry. First, the current state of cyberattacks on vehicles and their supply chains is analyzed to establish a fundamental understanding of the threat landscape. Building on this, a systematic classification of supply chain attacks in the automotive context is conducted.
+Subsequently, the growing importance of software bills of materials and the use of third-party software are examined to assess their impact on software complexity and the attack surface. In addition, developments regarding the increasing number of suppliers and software providers are analyzed, and their effects on supply chain transparency and security are considered.
+The findings are then evaluated in the context of modern vehicle architectures, particularly software-defined vehicles, to identify resulting cybersecurity risks. Building on this, detection and mitigation strategies are analyzed and supplemented by best practices from other industries.
+Where possible, the results will be validated through interviews or surveys with an automotive supplier. Finally, the findings will be consolidated to derive concrete recommendations for action to improve security and transparency in automotive software supply chains.
 
 
 \begin{comment}
