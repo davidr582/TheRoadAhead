@@ -79,7 +79,10 @@
         \item Anzahl der ECUs steigt/stieg rapide und damit auch die verwendete Software, mittlerweile shift zu centralized computing architectures -> gleiche/geringere Anzahl an ECUs, dennoch höhere Softwarekomplexität
         \item SBOM Größe bzw. Anzahl third-party software/vendors steigt -> damit auch potentielle Angriffsmöglichkeiten
     \end{itemize}
+    \item Interconnected vehicles and remote access make attacks lucrative because they can be carried out against entire fleets of vehicles
+    \item A cyberattack on a vehicle puts the lives and safety of the passengers at risk.
 \end{itemize}
+The automotive industry has undergone rapid technological change in recent decades. From individual Electronic Control Units (ECU) to connected vehicles and the concept of the Software-Defined Vehicle (SDV), software is now the key driver of innovation in the vehicle. Almost all modern vehicle functions, such as driver assistance systems or Over-the-Air (OTA) updates, rely on electronic components. For this reason, the number of ECUs has risen sharply over time, and with it the scope and complexity of the software in the vehicle. At the same time, the importance of third-party software and external suppliers along the automotive supply chain is growing. As a result, the Software Bill of Materials (SBOM) for a modern vehicle also includes an ever-increasing number of components and libraries. The growing reliance on externally developed software significantly increases the attack surface and makes the supply chain a major security risk. Meanwhile, increasing connectivity and the possibility of remote attacks create lucrative opportunities for attacks that could potentially target entire vehicle fleets. This significantly increases both the appeal and the potential damage caused by such attacks. A particularly critical issue here is that cyberattacks can not only cause economic damage but also endanger the safety of vehicle occupants. Given these circumstances, the study of supply chain-based cyberattacks in the automotive sector is becoming increasingly important.
 
 
 \section{Problem Statement}
@@ -94,6 +97,7 @@
     \item Dynamik moderner Fahrzeugsoftware (z.B. OTA updates)
 \end{itemize}
 
+Historically, many processes in automotive supply chain management have been based on relatively static, fragmented, and often manually maintained structures, such as spreadsheets and ad hoc documentation. These approaches are not suited to the dynamics, scalability, and security requirements of modern supply chains. Particularly in the context of growing SBOMs and increasing reliance on third-party vendors, these traditional methods no longer seem to provide sufficient control. This raises the following research questions: To what extent are traditional supply chain management approaches in the automotive industry capable of meeting the safety requirements of modern SDVs? What alternative approaches and best practices from other industries can be adapted to protect against supply chain-based cyberattacks?
 \section{Related Work}
 \label{sec:relatedwork}
 
