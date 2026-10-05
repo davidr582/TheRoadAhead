@@ -1,0 +1,169 @@
+\section{Introduction}
+
+\begin{frame}{Motivation}
+
+\begin{itemize}
+    \item Modern \textbf{Software-Defined Vehicles (SDVs)} increasingly depend on
+    open-source software, third-party components, connected services,
+    and continuous over-the-air updates.
+
+    \vspace{0.35cm}
+
+    \item As a result, cybersecurity risks extend beyond the vehicle itself
+    and increasingly involve external software and service providers.
+
+    \vspace{0.35cm}
+
+    \item \textbf{Upstream Security reports} indicate a growing number of
+    publicly reported automotive and smart mobility cybersecurity incidents:
+    \begin{itemize}
+        \item 295 incidents in 2023
+        \item 409 incidents in 2024
+        \item 494 incidents in 2025
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item In 2023, \textbf{95\%} of recorded incidents were remote.
+    In 2025, about \textbf{61\%} of publicly disclosed incidents had the
+    potential to affect thousands to millions of mobility assets.
+
+    \vspace{0.35cm}
+
+    \item Therefore, securing modern vehicles increasingly requires
+    protecting the \textbf{software supply chain throughout the vehicle lifecycle}.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Why Supply Chain Security Matters}
+
+\begin{itemize}
+    \item Modern vehicle software is developed across
+    \textbf{OEMs, multiple supplier tiers, third-party vendors, and OSS projects}.
+
+    \vspace{0.35cm}
+
+    \item A vulnerability or compromise in a shared dependency can affect
+    \textbf{multiple downstream organizations and vehicle platforms}.
+
+    \vspace{0.35cm}
+
+    \item Recent incidents illustrate different supply-chain risks:
+    \begin{itemize}
+        \item compromise of a software supplier can expose several manufacturers,
+        \item failure of a shared service provider can disrupt large parts of the
+        automotive ecosystem.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item Continuous OTA updates further change the deployed software composition
+    throughout the vehicle lifecycle.
+
+    \vspace{0.35cm}
+
+    \item This creates a need for continuous
+    \textbf{software transparency, vulnerability management, and supplier coordination}.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Problem Statement}
+
+\begin{itemize}
+    \item Modern SDVs rely on an increasingly large and heterogeneous
+    \textbf{software ecosystem}.
+
+    \vspace{0.35cm}
+
+    \item Relevant dependencies include
+    \begin{itemize}
+        \item third-party and open-source software,
+        \item multi-tier supplier structures,
+        \item connected services and backend systems,
+        \item aftermarket components and external interfaces.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item These dependencies increase the number of components whose
+    \textbf{origin, version, maintenance status, and vulnerability exposure}
+    must be tracked.
+
+    \vspace{0.35cm}
+
+    \item At the same time, limited transparency across organizational
+    boundaries complicates risk assessment and remediation.
+
+    \vspace{0.35cm}
+
+    \item The central challenge is therefore not software growth alone, but
+    \textbf{maintaining security and transparency across the complete
+    automotive software supply chain}.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Research Questions}
+
+\begin{block}{RQ1 -- Risk}
+How do increasing software complexity, third-party dependencies,
+aftermarket components, and connected services affect the
+\textbf{attack surface and cybersecurity risks} of modern SDVs?
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{block}{RQ2 -- Protection}
+What \textbf{preventive, detective, and reactive strategies} are available
+to mitigate cybersecurity risks throughout the lifecycle of modern SDVs?
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{block}{RQ3 -- Transferability}
+Which \textbf{cybersecurity best practices from other industries}
+can be transferred to the automotive domain, and how must they be adapted
+to the specific requirements of SDVs?
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Research Methodology}
+
+\begin{enumerate}
+    \item \textbf{Systematic Literature Review}
+    \begin{itemize}
+        \item PRISMA-based paper selection process
+        \item ACM Digital Library, IEEE Xplore, and Scopus
+        \item 383 initially identified records --> 31 peer-reviewed studies included
+        \item complemented by standards, regulations, and technical sources
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item \textbf{Empirical Software Analysis}
+    \begin{itemize}
+        \item Android Automotive OS versions 11--17 --> SBOM generation and vulnerability analysis
+        \item comparison of Mercedes-Benz S-Class OSS disclosures
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item \textbf{Practitioner Survey}
+    \begin{itemize}
+        \item anonymous expert survey
+        \item evaluation of practical relevance and reported implementation
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\begin{block}{Approach}
+The findings from literature, technical analyses, and practitioner feedback
+are combined to answer the three research questions.
+\end{block}
+
+\end{frame}
+

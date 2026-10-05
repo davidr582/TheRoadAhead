@@ -1,0 +1,321 @@
+\section{Implementation}
+\subsection{Protection Strategies for Modern SDVs}
+\begin{frame}[t,title]{-}
+3.1 Protection Strategies for Modern SDVs
+\end{frame}
+
+\begin{frame}{Protection Strategy Overview}
+
+\begin{itemize}
+    \item Modern SDVs require a \textbf{Defense-in-Depth approach}
+    across the complete software lifecycle.
+
+    \vspace{0.4cm}
+
+    \item Main protection areas:
+    \begin{itemize}
+        \item \textbf{Secure Software Supply Chain}
+        \item \textbf{Security-by-Design}
+        \item \textbf{Secure Deployment and OTA Updates}
+        \item \textbf{Runtime Monitoring and Incident Response}
+        \item \textbf{Secure Vehicle Architecture}
+    \end{itemize}
+
+    \vspace{0.4cm}
+
+    \item These measures combine
+    \textbf{preventive, detective, and reactive controls}.
+\end{itemize}
+
+\vspace{0.4cm}
+
+\begin{block}{Key Implication}
+No individual mechanism is sufficient to secure the complete
+automotive software supply chain.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Secure Software Supply Chain}
+
+\begin{itemize}
+    \item The automotive software supply chain includes more than source code:
+    \begin{itemize}
+        \item development and build environments,
+        \item software repositories and signing infrastructure,
+        \item integration and deployment services.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item A compromise at any stage can propagate to
+    \textbf{downstream software artifacts}.
+
+    \vspace{0.35cm}
+
+    \item Key challenges are
+    \begin{itemize}
+        \item limited visibility across supplier tiers,
+        \item transitive dependencies,
+        \item unclear responsibility for vulnerability remediation.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item Important protection measures include
+    \textbf{component traceability, vulnerability disclosure,
+    incident notification, and coordinated remediation}.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Implication}
+Supply-chain security requires both
+\textbf{technical transparency} and \textbf{clear responsibilities between OEMs and suppliers}.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Security-by-Design}
+
+\begin{itemize}
+    \item Cybersecurity must be integrated into the
+    \textbf{entire Software Development Lifecycle (SDLC)}.
+
+    \vspace{0.35cm}
+
+    \item Important activities include:
+    \begin{itemize}
+        \item cybersecurity requirements during system design,
+        \item secure coding guidelines,
+        \item static and dynamic code analysis,
+        \item security testing before deployment.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item \textbf{Threat Analysis and Risk Assessment (TARA)}
+    supports the early identification and treatment of cybersecurity risks.
+
+    \vspace{0.35cm}
+
+    \item Early detection reduces the likelihood that vulnerabilities
+    reach production vehicles.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Implication}
+Security should be \textbf{built into the development process},
+not added after implementation.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Secure Deployment and OTA Updates}
+
+\begin{itemize}
+    \item OTA updates enable rapid feature delivery and
+    \textbf{vulnerability remediation}, but also introduce new attack vectors.
+
+    \vspace{0.35cm}
+
+    \item Secure deployment must protect
+    \textbf{authenticity and integrity} of software packages through
+    \begin{itemize}
+        \item digital signatures,
+        \item cryptographic hashes,
+        \item secure communication and mutual authentication.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item Before installation, vehicles should verify
+    \begin{itemize}
+        \item software authenticity and compatibility,
+        \item version consistency,
+        \item rollback protection.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item \textbf{UN Regulation No. 156} establishes requirements for
+    Software Update Management Systems.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Implication}
+OTA updates are both an \textbf{attack surface} and a key mechanism
+for maintaining vehicle security throughout its lifetime.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Runtime Protection and Secure Architecture}
+
+\begin{itemize}
+    \item Preventive measures cannot guarantee security throughout the
+    \textbf{entire operational lifetime} of an SDV.
+
+    \vspace{0.3cm}
+
+    \item Runtime protection therefore includes
+    \begin{itemize}
+        \item in-vehicle intrusion detection,
+        \item continuous monitoring of vehicle communication,
+        \item fleet-wide analysis through a Vehicle Security Operations Center (VSOC).
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \item At the architectural level, \textbf{Defense in Depth} limits the
+    impact of compromised components.
+
+    \vspace{0.3cm}
+
+    \item Important architectural controls include
+    \begin{itemize}
+        \item network segmentation,
+        \item isolation of safety-critical functions,
+        \item protection across hardware, OS, network, and application layers.
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Key Implication}
+Security must combine \textbf{continuous detection} with an architecture
+that prevents a single compromise from affecting the entire vehicle.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Transferable Best Practices}
+
+\begin{itemize}
+    \item Several established practices can be transferred to the automotive domain:
+    \begin{itemize}
+        \item continuous monitoring and incident response,
+        \item network segmentation, least privilege, and zero trust,
+        \item secure development frameworks,
+        \item software provenance and vulnerability management.
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \item However, adaptation is required for:
+    \begin{itemize}
+        \item long vehicle lifecycles,
+        \item heterogeneous supplier structures,
+        \item safety-critical communication,
+        \item fleet-wide deployment and vehicle telemetry.
+    \end{itemize}
+
+    \vspace{0.3cm}
+
+    \item These practices should \textbf{complement}, not replace,
+    automotive-specific cybersecurity engineering.
+\end{itemize}
+
+\vspace{0.25cm}
+
+\begin{block}{Key Implication}
+Enterprise IT provides valuable security concepts, but their
+\textbf{implementation must be adapted to the automotive environment}.
+\end{block}
+
+\end{frame}
+
+\subsection{Increasing Software Complexity and Open-Source Adoption}
+\begin{frame}[t,title]{-}
+3.2 Increasing Software Complexity and Open-Source Adoption
+\end{frame}
+
+\begin{frame}{Empirical Analysis: Android Automotive OS}
+
+\begin{itemize}
+    \item Android Automotive OS (AAOS) versions \textbf{11--17} were analyzed
+    to complement the literature-based findings with empirical evidence.
+
+    \vspace{0.35cm}
+
+    \item The analysis investigates two main questions:
+    \begin{itemize}
+        \item Does the number and diversity of detectable software components increase?
+        \item How does the known vulnerability exposure develop across AAOS versions?
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item The examined builds represent the
+    \textbf{open-source platform layer} of AAOS.
+
+    \vspace{0.35cm}
+
+    \item They therefore provide a reproducible baseline,
+    but \textbf{not the complete software stack of a production vehicle}.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Objective}
+Examine whether the evolution of AAOS provides observable evidence for
+\textbf{growing software scale and diversity} and how this relates to
+\textbf{known vulnerability exposure}.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{AAOS Analysis: Methodology}
+
+\begin{itemize}
+    \item AAOS versions \textbf{11--17} were built and analyzed under
+    consistent conditions.
+
+    \vspace{0.35cm}
+
+    \item \textbf{Syft 1.46.0} was used to generate
+    \textbf{SPDX JSON SBOMs} for each AAOS build.
+
+    \vspace{0.35cm}
+
+    \item The SBOMs were evaluated with respect to
+    \begin{itemize}
+        \item total package entries,
+        \item unique package names.
+    \end{itemize}
+
+    \vspace{0.35cm}
+
+    \item \textbf{Grype 0.116.0} was used to identify known vulnerabilities
+    associated with the detected components.
+
+    \vspace{0.35cm}
+
+    \item The same vulnerability database was used for all AAOS versions
+    to ensure comparability.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{block}{Analysis Pipeline}
+\centering
+AAOS Build $\rightarrow$ Syft $\rightarrow$ SBOM $\rightarrow$ Grype
+$\rightarrow$ Package \& CVE Comparison
+\end{block}
+
+\end{frame}
+
+\begin{frame}{AAOS: Evolution of Software Packages}
+\centering
+\includegraphics[width=0.75\textwidth]{aaos_package_counts.png}
+
+\vspace{0.25cm}
+
+\begin{block}{Key Finding}
+The detectable AAOS software ecosystem becomes
+\textbf{broader and more diverse}.
+\end{block}
+
+\end{frame}

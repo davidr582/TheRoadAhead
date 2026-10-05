@@ -1,0 +1,238 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Conclusion and Future Work
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Conclusion and Future Work}
+\label{sec:conclusion_and_future_work}
+
+\section{Conclusion}
+
+The transition toward \acp{SDV} fundamentally changes the role of software within the
+automotive domain. Modern vehicles increasingly depend on software originating from
+\acp{OEM}, multiple supplier tiers, third-party vendors, and \ac{OSS} communities, while
+continuous connectivity and \ac{OTA} updates extend software-related cybersecurity activities
+throughout the operational lifetime of a vehicle. As a consequence, cybersecurity can no longer
+be considered solely at the level of individual vehicle components. It must also address the
+software supply chain through which software is developed, integrated, built, distributed,
+updated, and maintained.
+
+This thesis investigated these challenges through a combination of a systematic literature review,
+supplementary technical and regulatory sources, empirical analyses of automotive software
+ecosystems, and an expert survey. Particular attention was given to increasing software scale and
+diversity, third-party and \ac{OSS} dependencies, software transparency, supplier relationships,
+and suitable preventive, detective, and reactive protection strategies. The findings can be
+summarized with respect to the three research questions introduced in Section~1.1.1.
+
+With regard to \textbf{RQ1}, the results show that increasing software scale and external
+dependencies enlarge the software supply-chain surface that must be understood and maintained.
+The \ac{AAOS} analysis provides empirical evidence for an increasingly diverse software
+ecosystem. While 208 package entries were detected in \ac{AAOS} 11, later releases generally
+contained substantially larger observable inventories, reaching 546 entries in \ac{AAOS} 17 and
+a maximum of 653 in \ac{AAOS} 16. The development of unique package names provides an
+additional indication that newer releases incorporate a broader variety of detectable software
+components.
+
+At the same time, the vulnerability analysis demonstrates that increasing software diversity must
+not be equated directly with increasing insecurity. The number of detected unique \acp{CVE}
+reached 6,392 in \ac{AAOS} 13 but decreased to 2,010 in \ac{AAOS} 17 despite the broader
+software ecosystem. Software scale and known vulnerability exposure must therefore be treated
+as related but distinct dimensions of software supply-chain risk. A growing number of
+dependencies does not necessarily create a proportionally larger number of known vulnerabilities,
+but it increases the number of components whose versions, origins, maintenance status, and
+security properties must be tracked.
+
+The analysis of publicly available FOSS disclosures from three Mercedes-Benz S-Class generations
+supports this finding from a different perspective. Both the number of indexed licence sections
+and the amount of published copyright and attribution information increase substantially across
+the analyzed generations. These metrics do not represent component counts and cannot determine
+the exact proportion of \ac{OSS} contained within an individual vehicle. Nevertheless, together
+with the \ac{AAOS} analysis, they provide complementary evidence for an increasingly extensive
+and diverse observable automotive software ecosystem.
+
+The resulting risk is therefore not software growth itself. Rather, cybersecurity risk increases
+when vulnerabilities, unsupported software, compromised upstream components, or insufficiently
+transparent dependencies cannot be identified and managed effectively. This challenge is
+amplified by the distributed structure of the automotive industry. Software and security-relevant
+information cross organizational boundaries between \acp{OEM}, suppliers, third-party
+developers, and \ac{OSS} projects. Connected services, aftermarket components, and external
+interfaces further extend this environment beyond the software originally integrated during
+vehicle production.
+
+Regarding \textbf{RQ2}, the analysis demonstrates that no individual security mechanism can
+sufficiently protect the complete automotive software supply chain. Effective protection requires
+a defense-in-depth approach that combines preventive, detective, and reactive measures
+throughout the software and vehicle lifecycle.
+
+Preventive measures include supplier governance, clearly defined cybersecurity requirements,
+Security-by-Design, automated security testing, protected development and build environments,
+software provenance, verifiable build information, secure vehicle architectures, and controlled
+software deployment. \acp{SBOM} provide an important foundation for component transparency
+by documenting software inventories and dependency relationships. Their practical value,
+however, depends on completeness, accuracy, freshness, and their association with the software
+actually deployed in a vehicle. Combining \ac{SBOM} information with vulnerability and
+exploitability information, for example through \ac{VEX}, can support more targeted
+vulnerability assessment.
+
+Secure \ac{OTA} mechanisms are particularly important for maintaining cybersecurity after
+vehicle production. They enable vulnerabilities to be remediated during operation but also
+introduce a security-critical distribution path that must protect software authenticity and
+integrity and prevent unauthorized modification or rollback. The practitioner survey strongly
+supports the relevance of this capability, with all eleven participants agreeing that secure
+\ac{OTA} mechanisms are essential throughout the operational lifecycle.
+
+Preventive mechanisms must be complemented by detective and reactive capabilities.
+Continuous vulnerability monitoring, intrusion and anomaly detection, fleet-wide monitoring,
+threat intelligence, and coordinated incident response enable manufacturers to react to risks that
+become visible only after deployment. Architectural controls such as segmentation and least
+privilege further limit the potential consequences of compromised software components. The
+overall results therefore support lifecycle-oriented cybersecurity in which information obtained
+during operation feeds back into vulnerability management, supplier assessment, risk analysis,
+and future development activities.
+
+The survey complements these literature-derived findings with the perspective of practitioners.
+In particular, all eleven respondents considered \acp{SBOM} important for future vehicle
+security, while ten agreed that they facilitate the identification of affected systems after new
+vulnerabilities are disclosed. However, only two of nine assessable respondents considered
+current \ac{SBOM} use in their work environment sufficient. The responses therefore indicate a
+possible gap between the perceived value of software transparency and its reported implementation
+in practice.
+
+A similar distinction can be observed for supplier management. Continuous supplier reassessment
+was considered beneficial by most respondents, while assessments of current supplier processes
+were substantially more mixed. These findings reinforce the conclusion that automotive
+software supply-chain cybersecurity depends not only on technical mechanisms but also on
+continuous coordination, information exchange, and clearly assigned responsibilities between
+the organizations involved.
+
+With respect to \textbf{RQ3}, the thesis shows that several established practices from enterprise
+IT, general software engineering, and software supply-chain security can be transferred to the
+automotive domain. Continuous monitoring and incident response, network segmentation,
+least-privilege access control, zero-trust principles, secure software development practices,
+software provenance, and structured vulnerability management all provide concepts that are
+applicable to automotive cybersecurity.
+
+However, these approaches cannot simply be transferred unchanged. Automotive systems must
+account for long product lifecycles, heterogeneous and multi-tier supplier structures,
+safety-critical functionality, vehicle-specific communication architectures, limited opportunities
+for physical maintenance, and the need to validate modifications before deployment to potentially
+large vehicle fleets. Enterprise IT practices must therefore complement automotive-specific
+cybersecurity engineering and regulatory processes rather than replace them. This conclusion is
+also reflected in the survey, where all respondents able to assess the corresponding statement
+agreed that established enterprise IT security practices can provide benefits when appropriately
+adapted to the automotive software supply chain.
+
+Overall, the results of this thesis indicate that software transparency and continuous
+lifecycle-oriented cybersecurity represent central requirements for securing future \acp{SDV}.
+As software ecosystems continue to evolve after vehicle production, a static security assessment
+performed during development is insufficient. Manufacturers and suppliers must maintain
+knowledge of deployed software, continuously reassess vulnerabilities and dependencies, securely
+deliver updates, and monitor vehicles and their associated infrastructure during operation.
+Cybersecurity of \acp{SDV} should therefore be considered an ongoing process spanning the
+complete automotive software supply chain and vehicle lifecycle.
+
+
+\section{Future Work}
+
+The findings of this thesis also identify several areas for further research. A first direction
+concerns the empirical analysis of automotive software composition. The \ac{AAOS} analysis
+provides a reproducible platform-level baseline, but it does not represent the complete software
+stack of a production vehicle. Future work could therefore extend the approach to firmware and
+software images obtained from production vehicles or individual automotive \acp{ECU}. Such an
+analysis could combine platform software, \ac{OEM}-specific components, supplier software,
+middleware, applications, and hardware-specific dependencies in order to establish a more
+complete view of automotive software composition.
+
+Future studies could additionally perform longitudinal analyses of deployed software throughout
+the operational lifecycle of a vehicle. Rather than comparing only major platform releases,
+individual software and \ac{OTA} update states could be analyzed to determine how the
+\ac{SBOM}, dependency structure, and known vulnerability exposure evolve after production.
+This would provide further insight into whether software transparency can be maintained under
+the continuous update model of modern \acp{SDV}.
+
+A related research direction concerns the completeness and practical usability of automotive
+\acp{SBOM}. The survey showed strong support for their usefulness, while current adoption,
+component traceability, and particularly the representation of transitive dependencies received
+more mixed assessments. Future work could therefore compare supplier-provided \acp{SBOM}
+with software inventories reconstructed independently from delivered software artifacts.
+Differences between the two could provide empirical evidence regarding missing, outdated, or
+incorrect dependency information.
+
+The integration of \ac{SBOM} data with \ac{VEX}, software provenance, vulnerability
+intelligence, and concrete vehicle configurations also requires further investigation. A component
+associated with a published vulnerability does not necessarily imply that the corresponding
+vehicle configuration is exploitable. Future systems could therefore investigate automated
+pipelines that combine component inventories, exploitability information, configuration context,
+and fleet information to identify affected vehicles and prioritize remediation more accurately.
+
+Supplier collaboration constitutes another important research area. Automotive cybersecurity
+depends on information moving across several organizational boundaries, yet responsibility and
+visibility can become fragmented across supplier tiers. One participant in the open-ended survey
+responses specifically emphasized the need to secure the processes through which suppliers and
+\acp{OEM} exchange data and provide software components. Future research could therefore
+investigate secure and standardized mechanisms for exchanging \acp{SBOM}, vulnerability
+notifications, provenance information, incident reports, and remediation information between
+supply-chain participants.
+
+The survey further indicates that larger and more representative practitioner studies would be
+valuable. The present survey includes eleven valid participants and provides an additional
+practitioner perspective rather than an industry-wide assessment. Future surveys could include
+multiple \acp{OEM}, Tier-1 and lower-tier suppliers, software platform providers, cybersecurity
+service providers, and experts from different regulatory regions. This could help determine
+whether the implementation gaps indicated in this thesis occur more broadly across the
+automotive industry and whether assessments differ depending on organizational role or position
+within the supply chain.
+
+Further empirical evaluation of the identified protection mechanisms would also strengthen the
+findings. The present work evaluates their relevance primarily through literature and practitioner
+assessment but does not experimentally compare the effectiveness of individual combinations of
+controls. Future work could establish representative automotive software supply-chain test
+environments in which attacks on source repositories, dependencies, build systems, signing
+infrastructure, update mechanisms, and deployed components are reproduced. Such environments
+could be used to evaluate the extent to which \ac{SBOM}-based vulnerability management,
+provenance verification, secure build processes, segmentation, and runtime monitoring prevent,
+detect, or limit specific attack scenarios.
+
+Continuous and adaptive cybersecurity risk assessment represents another promising direction.
+Among the emerging approaches included in the survey, continuously updated and adaptive risk
+assessments received the largest number of selections. Future work could investigate how
+traditional \ac{TARA} processes can be connected more directly to operational information such
+as newly disclosed vulnerabilities, changes in \acp{SBOM}, threat intelligence, fleet telemetry,
+and cybersecurity incidents. Such an approach could help transform risk assessment from a
+predominantly development-oriented activity into a continuously maintained representation of
+vehicle cybersecurity risk.
+
+Fleet-wide monitoring represents a related topic. One open-ended survey response explicitly
+highlighted centralized monitoring, correlation, and detection based on security-relevant data from
+the entire vehicle fleet through a \ac{VSOC}. Future work could examine how software
+configuration information and \ac{SBOM} data can be integrated into \ac{VSOC} processes.
+This would allow detected events to be correlated not only with a vehicle type, but also with the
+specific software components and dependency versions deployed in affected vehicles.
+
+Individual survey responses additionally identified fast patching, reduction of the attack surface,
+and stronger system lockdown as relevant protection measures. These topics provide opportunities
+for more detailed investigation into how established operating-system hardening and rapid
+vulnerability-remediation practices can be adapted to automotive constraints. In particular,
+future research could examine the trade-off between rapid security patching and the extensive
+validation required before deploying software changes to safety-relevant vehicle systems.
+
+Finally, increasing vehicle-to-vehicle and vehicle-to-infrastructure connectivity may further
+expand the boundaries of the automotive software supply chain. One survey participant noted
+that connectivity can increase the potential propagation and impact of a successful attack and
+highlighted emerging vehicle-to-vehicle update capabilities as a possible future consideration.
+If vehicles increasingly participate in software or data distribution to other vehicles, trust
+relationships that are currently centered on \acp{OEM}, suppliers, and backend infrastructure
+may extend directly between vehicles. Future research should therefore investigate authentication,
+software provenance, isolation, update authorization, and incident containment in such highly
+connected environments.
+
+Taken together, these directions suggest that future automotive cybersecurity research should
+focus not only on developing additional individual security mechanisms but increasingly on the
+integration of software transparency, continuous risk assessment, secure supplier collaboration,
+rapid remediation, and fleet-wide monitoring. As \acp{SDV} continue to evolve toward dynamic
+software platforms, maintaining trustworthy knowledge about their software composition and
+security state throughout the complete lifecycle will remain a central challenge for the automotive
+software supply chain.
+

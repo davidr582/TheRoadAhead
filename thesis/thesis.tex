@@ -1,0 +1,122 @@
+\documentclass[english,thesis,master]{i1thesis}
+
+\def\theauthor{David Roppelt}
+
+% It's possible to insert multiple advisors or examiners:
+%\def\theadvisor{Some guy, M.Sc., \\ & Some other guy, M.Sc}
+% In this case, you should also pluralize the "Advisor" text:
+\def\textadvisor{Advisors}
+\def\theadvisor{Jenny Hofbauer, Dr.-Ing. Kevin Mayer}
+\def\theexaminer{Prof. Dr.-Ing. Felix Freiling}
+%\def\theexaminer{Prof. Dr.-Ing. Michael Tielemann}
+%\def\theexaminer{PD Dr.-Ing. Christian Riess}
+%\def\theexaminer{PD Dr. Zinaida Benenson}
+\def\thetitle{The Road Ahead: Supply Chain Cyber Attacks in Modern Vehicles}
+\def\theplace{Erlangen}
+\def\thedate{\today}
+
+% Acronym
+\usepackage[nolist]{acronym}
+\usepackage{pdfpages}
+
+\acrodef{AUX}{Auxiliary}
+\acrodef{BSI}{Federal Office for Information Security}
+\acrodef{CAN}{Controller Area Network}
+\acrodef{CCAM}{Cooperative, Connected and Automated Mobility}
+\acrodef{CD}{Compact Disc}
+\acrodef{CVE}{Common Vulnerabilities and Exposure}
+\acrodef{DAB}{Digital Audio Broadcasting}
+\acrodef{DoS}{Denial-of-Service}
+\acrodef{DVD}{Digital Versatile Disc}
+\acrodef{EU}{European Union}
+\acrodef{ECUs}{Electronic Control Units}
+\acrodef{GPS}{Global Positioning System}
+\acrodef{IDS}{Intrusion Detection System}
+\acrodef{IPS}{Intrusion Prevention System}
+\acrodef{IT}{Information Technology}
+\acrodef{LiDAR}{Light Detection and Ranging}
+\acrodef{LIN}{Local Interconnect Network}
+\acrodef{MOST}{Media Oriented System Transport}
+\acrodef{OBD}{On-Board Diagnostics}
+\acrodef{OEM}{Original Equipment Manufacturer}
+\acrodef{OTA}{Over-the-Air}
+\acrodef{Radar}{Radio Detection and Ranging}
+\acrodef{RDS}{Radio Data System}
+\acrodef{RQ}{Research Questions}
+\acrodef{SDLC}{Software Development Lifecycle}
+\acrodef{SIEM}{Security Information and Event Management}
+\acrodef{SOC}{Security Operations Center}
+\acrodef{TCU}{Telematics Control Unit}
+\acrodef{TPMS}{Tire Pressure Monitoring System}
+\acrodef{USB}{Universal Serial Bus}
+\acrodef{VSOC}{Vehicle Security Operations Center}
+\acrodef{V2X}{Vehicle-to-Everything}
+\acrodef{WLAN}{Wireless Local Area Network}
+\acrodef{SBOM}{Software Bill of Materials}
+\acrodef{ECU}{Electronic Control Unit}
+\acrodef{SDV}{Software-Defined Vehicle}
+\acrodef{TARA}{Threat Analysis and Risk Assessment}
+\acrodef{IT}{Information Technology}
+\acrodef{AI}{Artificial Intelligence}
+\acrodef{CPS}{Cyber-Physical System}
+\acrodef{IoT}{Internet of Things}
+\acrodef{SLR}{systematic Literature Review}
+\acrodef{AAOS}{Android Automotive Operating System}
+\acrodef{VEX}{Vulnerability Exploitability eXchange}
+\acrodef{OSS}{Open Source Software}
+\acrodef{VIN}{Vehicle Information Number}
+\acrodef{FOSS}{Free and Open Source Software}
+\acrodef{SPDX}{Software Package Data Exchange}
+
+\begin{document}
+
+\makethetitle
+\makedeclaration
+
+% Please read the following declaration carefully and adapt it for your own work!
+\section*{Declaration of Generative AI and AI‐assisted Technologies in the Writing Process}
+During the preparation of this work, AI technologies were used to assist in the writing process. Specifically, the following tools were used:
+\begin{itemize}
+    \item \textbf{Grammarly} (Grammarly, Inc., San Francisco, CA, USA) was used in order to check for grammar and style consistency
+    \item \textbf{ChatGPT} (GPT‐5) (OpenAI, San Francisco, CA, USA) was used in order to assist with rephrasing and improving readability
+    \item \textbf{DeepL} (DeepL SE, Köln, Germany) was used for exemplary translations and general translation aid
+\end{itemize}
+After using these tools, the manuscript was carefully reviewed and the content was edited as needed. No
+tools or services were used for content generation. The content of this thesis was entirely created by the
+author, unless stated otherwise, who has ensured that all material presented reflects their original work and research.
+The author takes full responsibility for the content of this thesis.
+
+\makeabstract{
+\acp{SDV} sind zunehmend von komplexen Softwareökosystemen, Open-Source-Komponenten, Abhängigkeiten von Drittanbietern und kontinuierlichen Software-Updates abhängig. Diese Arbeit untersucht die daraus entstehenden Cybersicherheitsrisiken innerhalb der automobilen Software-Lieferkette und analysiert geeignete Schutzmaßnahmen im regulatorischen und technischen Kontext von ISO/SAE 21434 sowie den UN-Regulierungen Nr.~155 und 156.
+
+Zur empirischen Untersuchung werden die \ac{AAOS}-Versionen 11--17 mithilfe der Generierung von \acp{SBOM} und Schwachstellenanalysen untersucht. Die Ergebnisse zeigen eine zunehmende Vielfalt erkennbarer Softwarepakete, während die Anzahl identifizierter bekannter Schwachstellen in neueren Versionen abnimmt. Darüber hinaus werden \ac{OSS} Publikationen aus drei Generationen der Mercedes-Benz S-Klasse verglichen, die auf ein deutliches Wachstum des öffentlich dokumentierten \ac{OSS}-Umfangs hinweisen.
+
+Eine Expertenumfrage dient dazu, die praktische Relevanz und Anwendbarkeit der identifizierten Risiken und Schutzmaßnahmen zu evaluieren. Insgesamt hebt die Arbeit Softwaretransparenz, Schwachstellenmanagement, Lieferantensteuerung, sichere Software-Updates und kontinuierliches Monitoring als zentrale Elemente zum Schutz moderner \acp{SDV} hervor.
+}
+{\acp{SDV} increasingly depend on complex software ecosystems, open-source components, third-party dependencies, and continuous software updates. This thesis investigates the resulting cybersecurity risks in the automotive software supply chain and analyzes suitable protection strategies within the regulatory and engineering context of ISO/SAE 21434 and UN Regulations No.~155 and 156.
+
+To provide empirical evidence, \ac{AAOS} versions 11--17 are examined using \ac{SBOM} generation and vulnerability analysis. The results show an increasing diversity of detectable software packages, while the number of identified known vulnerabilities decreases in more recent releases. In addition, \ac{OSS} disclosures from three Mercedes-Benz S-Class generations are compared, indicating a substantial growth in the publicly documented \ac{OSS} footprint.
+
+An expert survey is used to evaluate the practical relevance and applicability of the identified risks and protection strategies. Overall, the thesis highlights software transparency, vulnerability management, supplier governance, secure software updates, and continuous monitoring as key elements for protecting modern \acp{SDV}.}
+
+\maketoc
+
+\include{include/01-introduction.tex}
+\include{include/02-background.tex}
+\include{include/03-implementation.tex}
+\include{include/04-evaluation.tex}
+\include{include/05-conclusion.tex}
+
+\makebib
+
+\chapter{Appendix}
+\includepdf[pages=1-14,width=\textwidth]{thesis/images/all_questions_answers.pdf}
+\includepdf[pages=15,width=\textwidth,pagecommand={
+        \begin{figure}[b]
+            \centering
+            \caption{Survey Questions and Response Distributions}
+            \label{fig:surevy_answers}
+        \end{figure}
+    }]{thesis/images/all_questions_answers.pdf}
+
+\end{document}

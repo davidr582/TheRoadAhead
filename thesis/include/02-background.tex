@@ -1,0 +1,235 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Background
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Background}
+\label{sec:background}
+
+\section{Software-Defined Vehicles}
+
+The automotive industry is undergoing a transition from predominantly hardware-oriented
+vehicle architectures toward \acp{SDV}, in which software increasingly determines vehicle
+functionality, feature development, and the evolution of the vehicle after production.
+Modern vehicles integrate a growing number of software-controlled functions, communication
+interfaces, and externally connected services. As a result, the vehicle is no longer a largely
+static product whose functionality is fixed at production, but increasingly becomes a software
+platform that can be modified and extended throughout its operational lifetime
+\cite{Ilg:asys, Iyieke2025}.
+
+This transition is accompanied by changes in the underlying electrical and electronic
+architecture. Traditional vehicle architectures distribute individual functions across a large
+number of dedicated \acp{ECU}. Modern \ac{SDV} architectures increasingly consolidate
+software functions on centralized or zonal computing platforms connected through
+high-performance communication networks. Such architectures enable software functions to be
+shared across vehicle domains and allow functionality to be developed more independently from
+individual hardware components \cite{Ilg:asys}. At the same time, the increasing interaction
+between software components, communication interfaces, and external systems introduces
+additional dependencies that must be considered from a cybersecurity perspective.
+
+Connectivity represents another central characteristic of modern \acp{SDV}. Vehicle systems
+communicate not only with other in-vehicle components, but also with backend infrastructures,
+cloud services, mobile applications, diagnostic systems, and external networks. Automotive
+software platforms such as \ac{AAOS}, for example, combine interfaces including cellular
+communication, \ac{WLAN}, Bluetooth, and positioning services with applications and
+vehicle-related functions \cite{Yu2026}. Consequently, the security boundary of a modern
+vehicle extends beyond the physical vehicle itself and includes the external infrastructure and
+services on which its software functions depend.
+
+A further defining characteristic is the ability to modify software after vehicle production.
+\ac{OTA} update mechanisms allow manufacturers to distribute new functionality, software
+improvements, and security patches without requiring direct physical access to the vehicle.
+Modern update infrastructures therefore comprise both on-board and off-board components,
+including backend systems, communication infrastructure, telematics units, and vehicle
+\acp{ECU} \cite{Iyieke2025}. This enables manufacturers to maintain and extend vehicle
+software throughout its operational lifetime, but also means that the software state of a vehicle
+may change repeatedly after production.
+
+The software-centric character of \acp{SDV} also changes the relationship between vehicle
+manufacturers and their suppliers. Software integrated into a vehicle may originate from the
+\ac{OEM}, multiple supplier tiers, third-party vendors, and \ac{OSS} projects. Suppliers may
+develop individual components without complete knowledge of the final vehicle architecture or
+all environments in which their software will later be used \cite{Ilg:asys}. Modern vehicle
+platforms can additionally integrate large numbers of third-party libraries and external software
+dependencies, further increasing the number of organizations and software projects involved in
+the development of a vehicle \cite{Yu2026}.
+
+These characteristics make \acp{SDV} particularly relevant from a cybersecurity perspective.
+Increasing connectivity creates additional externally accessible interfaces, while centralized
+computing platforms can combine functions that were previously more strongly separated.
+Continuous software updates modify the software configuration throughout the vehicle lifecycle,
+and dependencies on suppliers and externally developed components extend the attack surface
+into the software supply chain. Increasing software scale should therefore not automatically be
+interpreted as increasing insecurity. However, a larger and more heterogeneous software
+ecosystem increases the number of components, interfaces, dependencies, and software versions
+whose security properties must be understood and maintained.
+
+Consequently, cybersecurity for \acp{SDV} must consider the complete software lifecycle rather
+than only the state of the vehicle at the time of production. Software composition, external
+dependencies, updates, connected services, and supplier relationships remain relevant throughout
+development and operation. The following sections introduce the regulatory framework and the
+automotive software supply chain in more detail, which form the basis for the protection
+strategies and empirical analyses presented in the subsequent chapters.
+
+\section{Automotive Cybersecurity Standards and Regulations}
+
+The increasing connectivity and software dependence of modern vehicles has led to the
+introduction of dedicated cybersecurity standards and regulatory requirements for the
+automotive industry. Three frameworks are particularly relevant to the scope of this thesis:
+ISO/SAE 21434, UN Regulation No.~155, and UN Regulation No.~156. Although closely
+related, they serve different purposes and must be distinguished between an international
+engineering standard and legally relevant vehicle type-approval regulations.
+
+ISO/SAE 21434 defines a structured cybersecurity engineering framework for road vehicles.
+It addresses cybersecurity risk management throughout the lifecycle of electrical and electronic
+vehicle systems, including concept development, product development, production, operation,
+maintenance, and decommissioning. A central element is \ac{TARA}, which supports the systematic identification and treatment of cybersecurity risks.
+The standard also addresses distributed development and the interaction between vehicle
+manufacturers and suppliers, making it particularly relevant to automotive software supply
+chain security \cite{ISO21434}.
+
+ISO/SAE 21434 is an international standard rather than a regulation tied to a specific
+jurisdiction. It can therefore be applied by automotive manufacturers and suppliers worldwide.
+In practice, it is also closely related to regulatory compliance, as its cybersecurity engineering
+processes provide an established framework for addressing requirements imposed by automotive
+cybersecurity regulations such as UN Regulation No.~155.
+
+UN Regulation No.~155 establishes requirements concerning vehicle cybersecurity and
+Cyber Security Management Systems. It requires manufacturers to demonstrate
+systematic processes for identifying, assessing, mitigating, and monitoring cybersecurity risks
+throughout the vehicle lifecycle. In contrast to ISO/SAE 21434, UN R155 forms part of the
+UNECE vehicle type-approval framework under the 1958 Agreement and therefore has a
+regulatory role in markets applying the Regulation \cite{UNECE_R155}.
+
+UN Regulation No.~156 complements these requirements by addressing software updates and
+Software Update Management Systems. It requires manufacturers to establish
+controlled processes for managing software updates and includes requirements relevant to
+the safe and secure deployment of software throughout a vehicle's operational lifetime.
+This is particularly important for Software-Defined Vehicles, where software functionality
+and security patches can be modified after production through \ac{OTA} updates
+\cite{UNECE_R156}.
+
+The geographical applicability of these regulations is relevant to the scope of this thesis.
+UN R155 and R156 were developed within the UNECE World Forum for Harmonization of
+Vehicle Regulations and are applied through the 1958 Agreement. Within the European
+Union, both regulations have been incorporated into the vehicle type-approval framework
+and are mandatory for the relevant vehicle categories. Japan and the Republic of Korea have
+also introduced the UNECE cybersecurity requirements into their vehicle regulatory
+frameworks. Great Britain has likewise incorporated UN R155 and R156 into its type-approval
+framework, with mandatory application being introduced according to defined transitional
+dates.
+
+Consequently, the regulatory perspective of this thesis primarily reflects automotive markets
+in which UN R155 and R156 are applicable or have been incorporated into national or regional
+vehicle type-approval requirements. Particular emphasis is therefore placed on the European
+Union, Japan, the Republic of Korea, and Great Britain. Findings concerning general software
+supply chain security and ISO/SAE 21434 may also be applicable beyond these jurisdictions;
+however, regulatory conclusions should not automatically be transferred to markets governed
+by different automotive cybersecurity frameworks.
+
+\section{Automotive Software Supply Chain}
+
+Modern \acp{SDV} depend on software originating from a large number of organizations and
+development ecosystems. Unlike traditional vehicle development, where the supply chain was
+predominantly characterized by physical components, the automotive supply chain increasingly
+includes software libraries, operating systems, development tools, cloud services, and other
+externally developed software components. As a result, cybersecurity risks can originate not
+only from software developed by the vehicle manufacturer itself, but also from dependencies
+introduced by suppliers, third-party vendors, and \ac{OSS} projects.
+
+The automotive industry traditionally follows a multi-tier supplier structure. \acp{OEM} integrate
+components delivered by Tier-1 suppliers, which may in turn depend on Tier-2 and further
+upstream suppliers. A modern vehicle therefore combines hardware, software, and services
+originating from numerous organizations across different levels of the supply chain
+\cite{AutoISAC_SBOM2025}. This structure also applies to software: a delivered software
+component may itself contain additional libraries, frameworks, or \ac{OSS} dependencies
+developed and maintained by organizations that have no direct contractual relationship with
+the \ac{OEM}. Dependencies can therefore propagate transitively through several levels of the
+software supply chain.
+
+This distributed development model creates a particular transparency challenge. Individual
+suppliers may have detailed knowledge of the components they directly develop, while having
+only limited visibility into the final vehicle architecture in which their software is integrated.
+Conversely, an \ac{OEM} may depend on information provided by several upstream suppliers in
+order to determine the origin, version, and security status of software integrated into a vehicle.
+Consequently, vulnerabilities introduced in an upstream dependency can affect downstream
+components and potentially propagate across organizational boundaries.
+
+The automotive software supply chain is not limited to the software components contained in
+the final vehicle. It also includes the processes and infrastructure used to develop, integrate,
+build, test, sign, and distribute software. Source-code repositories, build environments,
+continuous integration systems, software dependencies, signing infrastructures, and deployment
+services can therefore become relevant parts of the supply chain. A compromise of one of these
+elements may affect software artifacts delivered further downstream, even if the final software
+component itself was originally developed securely \cite{AutoISAC_SBOM2025, NIST800161r1, Grimm20231904, Yu2026}.
+
+Managing these dependencies requires continuous knowledge about the software incorporated
+into specific products and vehicle configurations. Mechanisms such as a \ac{SBOM} can support
+this transparency by documenting included components and their relationships. The following
+section therefore introduces \acp{SBOM} in more detail and discusses their role in automotive
+software supply chain transparency and vulnerability management.
+
+\section{Software Bill of Materials}
+
+The increasing use of third-party and \ac{OSS} in modern vehicles creates a need for
+greater transparency regarding the software components integrated into automotive systems. A
+\ac{SBOM} provides such transparency by representing a structured and hierarchical inventory
+of the software libraries and other components contained in a software
+product. Knowledge about the included components allows manufacturers and cybersecurity teams
+to identify, analyze, and manage risks arising from vulnerabilities in externally developed
+software \cite{AutoISAC_SBOM2025}.
+
+\acp{SBOM} are particularly relevant in the automotive domain because vehicle software is developed
+across complex, multi-tier supply chains. \acp{OEM} integrate
+software originating from Tier-1, Tier-2, and further upstream suppliers, while individual
+suppliers may themselves depend on additional third-party and open-source components. When a
+vulnerability is disclosed, an \ac{SBOM} can support the identification of affected software and help
+trace the corresponding component to its supplier. This enables more targeted vulnerability
+assessment and remediation across the automotive software supply chain
+\cite{AutoISAC_SBOM2025}.
+
+The practical value of an \ac{SBOM}, however, depends on how it is created, maintained, exchanged,
+and integrated into vulnerability-management processes. Automotive \acp{SBOM} may contain
+sensitive information about software architectures, dependencies, and supplier relationships.
+Consequently, their exchange between supply-chain participants requires appropriate access
+control and protection of confidential and intellectual-property-related information. In addition,
+the size and complexity of automotive software inventories make automation an important
+requirement for generating, processing, storing, and analyzing \ac{SBOM} data
+\cite{AutoISAC_SBOM2025}.
+
+Standardized machine-readable formats facilitate the exchange and automated processing of
+SBOM information. Common formats include \ac{SPDX} and
+CycloneDX. \ac{SBOM} data can further be combined with vulnerability information and
+\ac{VEX} statements to distinguish between the presence of
+a component associated with a known vulnerability and its actual relevance to a specific
+software product or vehicle configuration \cite{AutoISAC_SBOM2025}.
+
+Although automotive regulations such as UN Regulation No.~155 do not explicitly mandate the
+use of \acp{SBOM}, their requirements concerning cybersecurity risk management, supplier monitoring,
+vulnerability management, and remediation create use cases in which \acp{SBOM} can provide
+important supporting information. \acp{SBOM} therefore constitute an important mechanism for
+improving software transparency and supporting continuous cybersecurity activities throughout
+the lifecycle of \acp{SDV} \cite{AutoISAC_SBOM2025}.
+
+\section{Aftermarket Components and External Vehicle Interfaces}
+
+Aftermarket components are devices or software systems that are integrated
+into a vehicle after its original production and are not necessarily developed
+or validated as part of the vehicle manufacturer's original architecture.
+Examples include wireless OBD-II dongles, diagnostic adapters, telematics
+devices, fleet-management systems, and their associated mobile applications
+and cloud services. Although these components may provide useful diagnostic,
+monitoring, or remote-control functions, they can introduce additional trust
+relationships and communication interfaces into the vehicle ecosystem.
+
+Wireless OBD-II dongles are a particularly relevant example because they are
+directly connected to the in-vehicle network while simultaneously exposing
+wireless interfaces such as Wi-Fi, Bluetooth, or Bluetooth Low Energy.
+Consequently, weaknesses in authentication, communication protocols, firmware,
+or message filtering may allow an external attacker to gain access to the
+vehicle network or inject unauthorized messages. Aftermarket components
+therefore extend the automotive supply chain beyond the suppliers involved
+during vehicle production and must be considered when analyzing the attack
+surface of modern vehicles \cite{247700}.
