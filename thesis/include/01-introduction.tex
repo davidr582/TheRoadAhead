@@ -109,6 +109,9 @@ qualitative synthesis.
     \end{tabular}
 \end{table}
 
+Figure~\ref{fig:prisma} summarizes the paper selection process,
+from the initial database search to the final set of included studies.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{thesis/images/prisma.png}
@@ -185,6 +188,9 @@ The questionnaire additionally addresses defense in depth as an overarching secu
 Particular attention is also given to cybersecurity practices originating from enterprise IT, general software engineering, and software supply-chain security. These include secure software development frameworks, supplier governance, zero-trust principles, software provenance, verifiable build attestations, and structured monitoring and incident-response processes \cite{NIST800161r1,NIST800218,NIST800207,SLSA12,inToto,NIST80061r3}. The survey does not assume that these approaches can be transferred unchanged to the automotive domain. Instead, their relevance is assessed in the context of the specific constraints of \ac{SDV}s, including long product lifecycles, heterogeneous and multi-tier supplier structures, functional-safety requirements, and the need to validate software modifications before fleet-wide deployment. Most statements are evaluated using a five-point Likert scale ranging from \emph{strongly disagree} to \emph{strongly agree}. An additional \emph{unable to assess} option is provided to avoid forcing participants to evaluate topics outside their professional experience. Where questions concern the practical implementation of existing cybersecurity processes, the wording deliberately refers to the participant's own work environment or professional experience. An attention-check item is included to support the identification of inattentive responses.
 
 Finally, the questionnaire asks participants to prioritize the risks and protection strategies derived from the literature. The protection options are aligned with the synthesis presented in Section \ref{protstrat} and include supplier governance and secure development requirements, \ac{SBOM}- and \ac{VEX}-based software transparency and vulnerability management, software provenance and verifiable build attestations, Security-by-Design and automated security testing, secure software deployment and \ac{OTA} update mechanisms, fleet-wide monitoring and incident response, and architectural controls such as network segmentation, least privilege, and zero trust \cite{NIST800161r1,CISA2024SBOM,CISAVEX,SLSA12,inToto,NIST800218,SecVeh,10933699,NIST800207}. Emerging approaches identified in the literature, including data-driven intrusion detection, cyber threat intelligence, digital twins, and continuously updated cybersecurity risk assessments, are considered separately as potential future directions \cite{10.1145/3737294,10933699,9566277,vielberth,10.1145/3736130.3762687}. Open-ended questions provide participants with the opportunity to identify additional risks or protection mechanisms not represented by the predefined response options. The questionnaire was implemented using the SoSci Survey platform \cite{soscisurvey}.
+
+The survey questions and response distributions are provided in
+Figure~\ref{fig:surevy_answers} in Appendix~\ref{chap:appendix}.
 
 \subsubsection{Participant Recruitment and Requirements}
 \label{intro:survey-participants}
@@ -488,13 +494,15 @@ introduces \acp{SBOM} as a mechanism for software transparency, and discusses af
 components and external vehicle interfaces as additional elements of the automotive attack
 surface.
 
-Chapter~\ref{sec:implementation} presents the main technical and analytical contributions of this thesis. First, it
-examines protection strategies for modern \acp{SDV} throughout the software lifecycle,
-including secure software supply-chain practices, Security-by-Design, secure \ac{OTA} updates,
-runtime monitoring, architectural protection mechanisms, and transferable practices from
-enterprise IT and general software engineering. Second, the chapter investigates the development
-of automotive software ecosystems through an analysis of \ac{AAOS} versions 11--17 and
-publicly available \ac{OSS} disclosures from three Mercedes-Benz S-Class generations.
+Chapter~\ref{sec:implementation} presents the main technical and analytical
+contributions of this thesis. First, it investigates the development of
+automotive software ecosystems through an analysis of \ac{AAOS} versions
+11--17 and publicly available \ac{OSS} disclosures from three Mercedes-Benz
+S-Class generations. Second, the chapter examines protection strategies
+for modern \acp{SDV} throughout the software lifecycle, including secure
+software supply-chain practices, Security-by-Design, secure \ac{OTA}
+updates, runtime monitoring, architectural protection mechanisms, and
+transferable practices from enterprise IT and general software engineering.
 
 Chapter~\ref{sec:evaluation} evaluates the findings of Chapter~\ref{sec:implementation}. The practitioner survey is used to assess the
 perceived practical relevance and reported implementation of the identified protection strategies.
