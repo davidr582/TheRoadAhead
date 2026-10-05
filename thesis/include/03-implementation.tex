@@ -8,6 +8,20 @@
 \chapter{Implementation}
 \label{sec:implementation}
 
+Building on the concepts introduced in Chapter~\ref{sec:background}, this chapter connects
+the analysis of automotive software ecosystems with strategies for securing the software
+supply chain of modern \acp{SDV}. Section~\ref{softcomp} combines evidence from the literature
+with an analysis of \ac{AAOS} versions 11--17 and publicly available \ac{FOSS} disclosures
+from three Mercedes-Benz S-Class generations. These analyses examine detectable software
+composition, scanner-reported vulnerability findings, and the extent of published licence
+and attribution information, providing complementary perspectives on software transparency
+and dependency management relevant to RQ1. Section~\ref{protstrat} then synthesizes
+literature-based preventive, detective, and reactive protection strategies throughout the
+vehicle lifecycle to address RQ2. It also considers how established practices from
+enterprise \ac{IT} and software engineering can be adapted to automotive requirements,
+addressing RQ3. The findings provide the basis for the evaluation in
+Chapter~\ref{sec:evaluation}.
+
 \section{Increasing Software Complexity and Open-Source Adoption in Modern Vehicles}
 \label{softcomp}
 
@@ -51,7 +65,7 @@ open-source components incorporated at the vehicle-manufacturer and integration 
 \subsubsection{Methodology}
 \label{impl:aaos-methodology}
 
-For each Android version, an Automotive-specific Android Open Source Project build was created using the corresponding \ac{AAOS} x86\_64 userdebug target. Since the naming scheme of the available build targets changed \ac{OSS} Android generations, the target appropriate for each respective version was selected. Table~\ref{tab:aaos_targets} summarizes the targets used in the analysis.
+For each Android version, an Automotive-specific Android Open Source Project build was created using the corresponding \ac{AAOS} x86\_64 userdebug target. Since the naming scheme of the available build targets changed across Android generations, the target appropriate for each respective version was selected. Table~\ref{tab:aaos_targets} summarizes the targets used in the analysis.
 
 \begin{table}[ht]
     \centering
@@ -76,7 +90,7 @@ After successfully building the respective \ac{AAOS} product, its software compo
 
 The generated \acp{SBOM} were subsequently processed to determine both the total number of detected package entries and the number of unique package names. The distinction between these metrics is important because multiple entries of the same package may occur within a software image, for example due to different versions, locations, or package metadata. The number of unique package names therefore provides an additional indication of the diversity of the software ecosystem contained within each \ac{AAOS} generation.
 
-Known vulnerabilities associated with the identified software components were analyzed using Grype version 0.116.0 \cite{AnchoreGrype}. To ensure consistency \ac{OSS} all \ac{AAOS} generations, the same locally installed Grype vulnerability database was used for the complete analysis. The database had schema version \texttt{v6.1.9} and was built on July 24, 2026 at 07:05:19 UTC. Fix availability and \ac{CVE} severity were subsequently extracted from the resulting vulnerability data. Using an identical vulnerability database for all analyzed releases is particularly important because vulnerability databases evolve continuously and a scan performed at a different point in time could produce different results for the same software artifact.
+Known vulnerabilities associated with the identified software components were analyzed using Grype version 0.116.0 \cite{AnchoreGrype}. To ensure consistency across all \ac{AAOS} generations, the same locally installed Grype vulnerability database was used for the complete analysis. The database had schema version \texttt{v6.1.9} and was built on July 20, 2026. Fix availability and \ac{CVE} severity were subsequently extracted from the resulting vulnerability data. Using an identical vulnerability database for all analyzed releases is particularly important because vulnerability databases evolve continuously and a scan performed at a different point in time could produce different results for the same software artifact.
 
 \subsubsection{Evolution of Software Packages}
 \label{impl:aaos-packages}
@@ -109,7 +123,7 @@ Figure \ref{fig:CVEfix} show a development that differs considerably from the ob
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{thesis/images/aaos_cve_fix_status.png}
-    \caption{\ac{CVE} Fix Status \ac{OSS} \ac{AAOS} Generations}
+    \caption{\ac{CVE} Fix Status across \ac{AAOS} Generations}
     \label{fig:CVEfix}
 \end{figure}
 
@@ -120,7 +134,7 @@ Several factors may contribute to this observation. Newer \ac{AAOS} releases may
 \subsubsection{Fix Availability}
 \label{impl:aaos-fix-availability}
 
-The vulnerability results were further categorized according to whether Grype reported an available fix. \ac{OSS} all analyzed \ac{AAOS} generations, the majority of identified vulnerabilities are associated with a known fix. In \ac{AAOS} 11, 5,563 of the 5,783 identified \acp{CVE} have an available fix, while 220 are reported without one. The number of vulnerabilities without an available fix decreases \ac{OSS} subsequent releases, reaching 72 in \ac{AAOS} 17.
+The vulnerability results were further categorized according to whether Grype reported an available fix. Across all analyzed \ac{AAOS} generations, the majority of identified vulnerabilities are associated with a known fix. In \ac{AAOS} 11, 5,563 of the 5,783 identified \acp{CVE} have an available fix, while 220 are reported without one. The number of vulnerabilities without an available fix decreases across subsequent releases, reaching 72 in \ac{AAOS} 17.
 
 This distinction should not be interpreted as evidence that the corresponding vulnerabilities have already been remediated in the analyzed \ac{AAOS} builds. Instead, the ``fix available'' classification indicates that Grype's vulnerability data contains information about a software version in which the respective vulnerability has been addressed. Consequently, the metric primarily reflects the availability of known remediation paths rather than the actual patch status of the analyzed product.
 
@@ -215,7 +229,7 @@ consistent retrieval process.
 \subsubsection{Evolution of the Disclosed \ac{FOSS} Footprint}
 \label{impl:oss-footprint}
 
-To investigate how the observable \ac{OSS} footprint evolved \ac{OSS} successive
+To investigate how the observable \ac{OSS} footprint evolved across successive
 S-Class generations, the licence documentation of the model series 221, 222, and 223 was
 compared quantitatively. Because the documents do not provide a machine-readable package
 inventory, the analysis does not attempt to determine an exact number of \ac{OSS} packages.
@@ -386,13 +400,13 @@ software ecosystems.
 \label{protstrat}
 The increasing software complexity and connectivity of modern \ac{SDV} have significantly expanded the automotive attack surface, making cybersecurity a critical aspect throughout the entire vehicle lifecycle. Cyberattacks can target various stages of the automotive software supply chain, ranging from the development of software components and third-party libraries to \ac{OTA} updates and runtime communication within the vehicle. Traditional perimeter-based security mechanisms are no longer sufficient to protect these highly interconnected systems.
 
-To address these challenges, automotive cybersecurity requires a comprehensive defense-in-depth strategy that integrates security measures \ac{OSS} all phases of the software lifecycle. This includes securing the software supply chain, applying security-by-design principles during development, ensuring the integrity and authenticity of software updates, continuously monitoring vehicle systems during operation, and designing resilient \ac{SDV} architectures capable of mitigating evolving cyber threats.
+To address these challenges, automotive cybersecurity requires a comprehensive defense-in-depth strategy that integrates security measures across all phases of the software lifecycle. This includes securing the software supply chain, applying security-by-design principles during development, ensuring the integrity and authenticity of software updates, continuously monitoring vehicle systems during operation, and designing resilient \ac{SDV} architectures capable of mitigating evolving cyber threats.
 
 This chapter presents the most relevant protection strategies for modern \ac{SDV} identified in the current literature. The presented approaches are structured according to the different stages of the software lifecycle and the underlying vehicle architecture. Particular emphasis is placed on measures that enhance software supply chain security, support compliance with emerging automotive cybersecurity standards such as ISO/SAE 21434 and UN Regulations No. 155 and 156 developed under UNECE WP.29, and improve the overall cyber resilience of future \ac{SDV} \cite{ISO21434, UNECE_R155, UNECE_R156}.
 
 \subsection{Secure Software Supply Chain}
 \label{impl:secsoft}
-The automotive industry is undergoing a fundamental transformation from predominantly hardware-centric systems toward \acp{SDV}, in which software increasingly determines vehicle functionality, feature evolution, and innovation \cite{Ilg:asys,painting}. Modern vehicles integrate software originating from \acp{OEM}, multiple tiers of suppliers, open-source projects, and third-party vendors. The resulting software supply chain comprises not only source code and external dependencies, but also development environments, build systems, integration platforms, software repositories, signing infrastructures, and deployment services \cite{NIST800161r1,NIST800218}. A compromise at any of these stages may affect downstream software artifacts and propagate \ac{OSS} organizational boundaries. Automotive software supply chain security must therefore address both unintentionally vulnerable components and deliberate manipulation of software artifacts or development processes \cite{pandey:cyber,NIST800161r1}.
+The automotive industry is undergoing a fundamental transformation from predominantly hardware-centric systems toward \acp{SDV}, in which software increasingly determines vehicle functionality, feature evolution, and innovation \cite{Ilg:asys,painting}. Modern vehicles integrate software originating from \acp{OEM}, multiple tiers of suppliers, open-source projects, and third-party vendors. The resulting software supply chain comprises not only source code and external dependencies, but also development environments, build systems, integration platforms, software repositories, signing infrastructures, and deployment services \cite{NIST800161r1,NIST800218}. A compromise at any of these stages may affect downstream software artifacts and propagate across organizational boundaries. Automotive software supply chain security must therefore address both unintentionally vulnerable components and deliberate manipulation of software artifacts or development processes \cite{pandey:cyber,NIST800161r1}.
 
 A central challenge is the limited visibility that individual participants have \ac{OSS} the complete supply chain. Suppliers frequently develop components without full knowledge of their later integration context, while \acp{OEM} depend on security-relevant information provided by several upstream suppliers \cite{Ilg:asys,Grimm20231904}. This fragmentation makes it difficult to determine the origin of software components, identify transitive dependencies, assign responsibility for vulnerability remediation, and evaluate whether a disclosed vulnerability affects a deployed vehicle configuration. Supply chain security consequently requires more than the technical inspection of delivered software. It also requires clearly defined security responsibilities and information-exchange processes between suppliers and \acp{OEM}, including requirements for component traceability, vulnerability disclosure, incident notification, and coordinated remediation \cite{ISO21434,Grimm20231904,NIST800161r1}.
 
@@ -463,7 +477,7 @@ Runtime protection and continuous monitoring therefore form an essential layer o
 \label{impl:secarch}
 The transition toward \acp{SDV} is accompanied by a fundamental change in vehicle architecture. Traditionally, individual vehicle functions were implemented on numerous dedicated \acp{ECU}. In contrast, modern \ac{SDV} architectures increasingly consolidate software functions on centralized or zonal computing platforms and connect them through high-performance communication networks. This consolidation enables greater software flexibility, reusable vehicle functions, and continuous feature development. At the same time, the increasing interconnection of software components, communication interfaces, and external services creates additional dependencies and enlarges the potential attack surface \cite{Ilg:asys}.
 
-A secure \ac{SDV} architecture must therefore follow a defense-in-depth approach in which multiple complementary security mechanisms protect the vehicle at different architectural layers. Security should not depend on a single gateway, firewall, or detection mechanism. Instead, protection mechanisms should be distributed \ac{OSS} the hardware platform, operating system, communication network, application layer, and external interfaces. This approach limits the consequences of individual security failures and prevents the compromise of one component from automatically affecting the entire vehicle platform \cite{Ilg:asys, Grimm20231904}.
+A secure \ac{SDV} architecture must therefore follow a defense-in-depth approach in which multiple complementary security mechanisms protect the vehicle at different architectural layers. Security should not depend on a single gateway, firewall, or detection mechanism. Instead, protection mechanisms should be distributed across the hardware platform, operating system, communication network, application layer, and external interfaces. This approach limits the consequences of individual security failures and prevents the compromise of one component from automatically affecting the entire vehicle platform \cite{Ilg:asys, Grimm20231904}.
 
 Network segmentation is an important architectural measure for limiting lateral movement within the vehicle. Safety-critical functions, such as braking or steering, should be separated from less critical domains, including infotainment systems and externally accessible services. Communication between these domains should be routed through controlled gateways that enforce authentication, authorization, filtering, and predefined communication policies. Such separation is particularly important because legacy in-vehicle communication technologies, including the \ac{CAN}, were originally developed without comprehensive mechanisms for authenticating senders or protecting message integrity. A compromised component could therefore potentially inject malicious messages or influence other \acp{ECU} connected to the same network \cite{Ilg:asys, 10.1145/3658644.3690267}.
 
@@ -484,7 +498,7 @@ The continuing evolution of \acp{SDV} will require automotive cybersecurity mech
 
 One important research direction is the increased use of \ac{AI} and machine learning for automotive threat detection. Data-driven detection methods can analyze large volumes of in-vehicle communication and identify behavioral deviations that may indicate previously unknown attacks. However, the effectiveness of these methods depends on the availability and quality of representative training data. Moreover, machine-learning-based systems may themselves be vulnerable to adversarial manipulation and should not be considered a complete replacement for established security controls. Future detection systems should therefore combine data-driven models with domain knowledge, contextual threat information, and conventional rule-based mechanisms \cite{10.1145/3661167.3661278, 10.1145/3737294}.
 
-Cyber threat intelligence is expected to play an increasingly important role in this context. By combining vehicle telemetry with information about known vulnerabilities, attacker techniques, indicators of compromise, and previously observed incidents, manufacturers can obtain a more comprehensive understanding of emerging threats. \acp{VSOC} can use this information to correlate security events \ac{OSS} an entire fleet and adapt monitoring processes to changes in the threat landscape. Future systems could further automate the transformation of threat intelligence into updated detection rules, vulnerability assessments, and response recommendations \cite{10933699, 10.1145/3661167.3661278}.
+Cyber threat intelligence is expected to play an increasingly important role in this context. By combining vehicle telemetry with information about known vulnerabilities, attacker techniques, indicators of compromise, and previously observed incidents, manufacturers can obtain a more comprehensive understanding of emerging threats. \acp{VSOC} can use this information to correlate security events across an entire fleet and adapt monitoring processes to changes in the threat landscape. Future systems could further automate the transformation of threat intelligence into updated detection rules, vulnerability assessments, and response recommendations \cite{10933699, 10.1145/3661167.3661278}.
 
 Digital twins constitute another promising approach for future automotive cybersecurity. A digital twin creates a virtual representation of a physical system and can support the analysis, simulation, and optimization of its behavior. From a cybersecurity perspective, such representations could be used to evaluate system changes, simulate potential attack scenarios, test countermeasures, and assess software updates before they are deployed to physical vehicles. Digital twins could consequently support both early security validation during development and continuous security analysis during operation \cite{9566277}.
 
