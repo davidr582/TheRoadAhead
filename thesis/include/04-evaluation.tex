@@ -12,7 +12,7 @@ This chapter evaluates the main findings presented in Chapter \ref{sec:implement
 practitioner survey \cite{TheRoadAheadSurvey} to assess the practical relevance of the protection strategies identified in
 Section \ref{protstrat}. Section~\ref{eval:oss} evaluates the findings on increasing software scale and open-source
 adoption presented in Section \ref{softcomp} by combining the literature-derived observations, the
-\ac{AAOS} analysis, the Mercedes-Benz FOSS disclosures, and the corresponding practitioner
+\ac{AAOS} analysis, the Mercedes-Benz \ac{FOSS} disclosures, and the corresponding practitioner
 perspective.
 
 \section{Survey-Based Evaluation of Protection Strategies}
@@ -27,51 +27,51 @@ The evaluation uses descriptive counts and percentages. It examines the strategi
 
 The following subsections connect each strategy discussed in Section \ref{protstrat} with the corresponding survey results. The evaluation distinguishes perceived benefit from reported implementation. It also distinguishes agreement with a statement from selection among a limited number of priorities. A measure can receive substantial agreement while being selected less frequently in the prioritisation question.
 
-\subsubsection{Software Supply Chain Security and SBOM Adoption}
+\subsubsection{Software Supply Chain Security and \ac{SBOM} Adoption}
 \label{subsec:survey-sbom}
 
-Section \ref{impl:secsoft} identifies software transparency, supplier governance, artifact provenance, and continuous vulnerability management as complementary elements of a secure software supply chain. The survey provides particularly clear support for the perceived usefulness of SBOMs. All eleven respondents agreed that SBOMs will play a central role in future vehicle security. Nine of eleven agreed that SBOMs improve supply-chain transparency, and ten agreed that they facilitate the identification of affected systems when new vulnerabilities are discovered. Ten respondents also considered the effort required to maintain SBOMs justified.
+Section \ref{impl:secsoft} identifies software transparency, supplier governance, artifact provenance, and continuous vulnerability management as complementary elements of a secure software supply chain. The survey provides particularly clear support for the perceived usefulness of \acp{SBOM}. All eleven respondents agreed that \acp{SBOM} will play a central role in future vehicle security. Nine of eleven agreed that \acp{SBOM} improve supply-chain transparency, and ten agreed that they facilitate the identification of affected systems when new vulnerabilities are discovered. Ten respondents also considered the effort required to maintain \acp{SBOM} justified.
 
 Assessments of existing transparency were mixed. Five of eleven respondents considered transparency of third-party software sufficient, four disagreed, and two remained neutral. For component traceability, four agreed, three disagreed, and four remained neutral. These distributions show variation in reported practice rather than a uniform lack of transparency.
 
-Reported adoption was less positive. Of the nine respondents able to assess whether SBOMs were sufficiently used in their work environment, two agreed, four disagreed, and three remained neutral. Two additional respondents were unable to assess the statement. These results suggest a possible discrepancy between the recognised benefits of SBOMs and their perceived use in practice.
+Reported adoption was less positive. Of the nine respondents able to assess whether \acp{SBOM} were sufficiently used in their work environment, two agreed, four disagreed, and three remained neutral. Two additional respondents were unable to assess the statement. These results suggest a possible discrepancy between the recognised benefits of \acp{SBOM} and their perceived use in practice.
 
-The inclusion of transitive dependencies was particularly difficult for respondents to assess. Six of eleven selected ``unable to assess''. Among the remaining five, two agreed that their SBOMs included transitive dependencies and three disagreed. This limits the conclusions that can be drawn about actual SBOM completeness. The responses establish that this characteristic was not assessable by a substantial proportion of the sample, but they do not identify the reason or demonstrate that dependencies were missing.
+The inclusion of transitive dependencies was particularly difficult for respondents to assess. Six of eleven selected ``unable to assess''. Among the remaining five, two agreed that their \acp{SBOM} included transitive dependencies and three disagreed. This limits the conclusions that can be drawn about actual \ac{SBOM} completeness. The responses establish that this characteristic was not assessable by a substantial proportion of the sample, but they do not identify the reason or demonstrate that dependencies were missing.
 
 Supplier-related processes received mixed assessments. Four of nine assessable respondents considered supplier security requirements sufficiently clear and comprehensive, while three disagreed and two remained neutral. Only two of seven considered suppliers to be assessed regularly enough, whereas five disagreed. In contrast, nine of eleven agreed that continuous reassessment of suppliers could improve software supply-chain security. This combination supports further attention to the relationship between the perceived value of supplier assessment and its reported implementation.
 
 A similarly cautious interpretation is required for vulnerability remediation. Two of ten assessable respondents agreed that known vulnerabilities in third-party components were addressed quickly enough, two disagreed, and six remained neutral. The low agreement proportion alone would overstate the evidence for inadequate remediation because most respondents did not express a negative assessment.
 
-Supplier incident reporting received a more positive assessment than several other process items. Five of eight assessable respondents agreed that supplier agreements ensured sufficiently timely reporting of cybersecurity incidents to OEMs, while two disagreed and one remained neutral. Three respondents were unable to assess the statement. The responses concern perceived reporting arrangements and do not measure actual notification times.
+Supplier incident reporting received a more positive assessment than several other process items. Five of eight assessable respondents agreed that supplier agreements ensured sufficiently timely reporting of cybersecurity incidents to \acp{OEM}, while two disagreed and one remained neutral. Three respondents were unable to assess the statement. The responses concern perceived reporting arrangements and do not measure actual notification times.
 
-In the prioritisation question, SBOM-based transparency and vulnerability management received seven of eleven selections. Supplier governance and secure development requirements received one selection, while software provenance and verifiable build attestations received none. These results indicate relative priorities under a restricted selection format. They do not establish that governance or provenance controls are unnecessary. Moreover, VEX-based exploitability assessment and individual provenance frameworks were not separately evaluated, so the corresponding conclusions in Section \ref{impl:secsoft} remain primarily literature-based.
+In the prioritisation question, \ac{SBOM}-based transparency and vulnerability management received seven of eleven selections. Supplier governance and secure development requirements received one selection, while software provenance and verifiable build attestations received none. These results indicate relative priorities under a restricted selection format. They do not establish that governance or provenance controls are unnecessary. Moreover, \ac{VEX}-based exploitability assessment and individual provenance frameworks were not separately evaluated, so the corresponding conclusions in Section \ref{impl:secsoft} remain primarily literature-based.
 
 \subsubsection{Security-by-Design and Development Practices}
 \label{subsec:survey-security-by-design}
 
 Section \ref{impl:sbd} emphasises the integration of cybersecurity into development and subsequent lifecycle activities. The survey supports the perceived value of this approach, particularly automated testing. All ten respondents able to assess the relevant statement agreed that automated security testing of third-party software components provides a substantial security benefit. Seven of eleven respondents also selected Security-by-Design and automated security testing among their preferred protection strategies.
 
-Assessments of current practice were less consistent. Of nine assessable respondents, three agreed that cybersecurity requirements were considered early enough during SDV development, three disagreed, and three remained neutral. Two respondents were unable to assess the statement. The distribution therefore provides no clear majority assessment of whether early integration is sufficient.
+Assessments of current practice were less consistent. Of nine assessable respondents, three agreed that cybersecurity requirements were considered early enough during \ac{SDV} development, three disagreed, and three remained neutral. Two respondents were unable to assess the statement. The distribution therefore provides no clear majority assessment of whether early integration is sufficient.
 
 The results support the perceived relevance of automated testing and lifecycle-oriented security practices. Assessments of early requirements integration remain mixed. However, the survey does not establish whether particular development practices reduce vulnerabilities or whether respondents' organisations consistently apply the activities described in Section \ref{impl:sbd}.
 
-\subsubsection{Secure Software Deployment and OTA Updates}
+\subsubsection{Secure Software Deployment and \ac{OTA} Updates}
 \label{subsec:survey-ota}
 
-Secure software deployment and OTA updates received particularly strong support. All eleven respondents agreed that secure OTA mechanisms are essential for maintaining cybersecurity throughout the operational lifecycle. In the prioritisation question, secure software deployment and OTA update mechanisms were selected by eight of eleven respondents, making this the most frequently selected protection strategy.
+Secure software deployment and \ac{OTA} updates received particularly strong support. All eleven respondents agreed that secure \ac{OTA} mechanisms are essential for maintaining cybersecurity throughout the operational lifecycle. In the prioritisation question, secure software deployment and \ac{OTA} update mechanisms were selected by eight of eleven respondents, making this the most frequently selected protection strategy.
 
 This agreement supports the practical relevance of Section \ref{impl:ota}. Respondents recognised secure updates as an important part of maintaining vehicle cybersecurity after deployment and assigned them a high relative priority among the available measures.
 
-The results nevertheless concern the overall importance of secure deployment and updates. The questionnaire did not separately evaluate signature verification, rollback protection, compatibility checking, key management, or recovery procedures. It also did not establish whether secure OTA processes were adequately implemented in respondents' work environments. The survey therefore supports the emphasis placed on secure updates while leaving the effectiveness and implementation of individual mechanisms to the technical and literature-based analysis.
+The results nevertheless concern the overall importance of secure deployment and updates. The questionnaire did not separately evaluate signature verification, rollback protection, compatibility checking, key management, or recovery procedures. It also did not establish whether secure \ac{OTA} processes were adequately implemented in respondents' work environments. The survey therefore supports the emphasis placed on secure updates while leaving the effectiveness and implementation of individual mechanisms to the technical and literature-based analysis.
 
 \subsubsection{Runtime Protection and Security Monitoring}
 \label{subsec:survey-monitoring}
 
-Section \ref{impl:run} describes runtime protection and continuous monitoring as components of an approach that combines prevention, detection, and response. Seven of eight assessable respondents agreed that fleet-wide monitoring through a VSOC improves the detection of attacks originating from compromised software components. One remained neutral, and three participants were unable to assess the statement.
+Section \ref{impl:run} describes runtime protection and continuous monitoring as components of an approach that combines prevention, detection, and response. Seven of eight assessable respondents agreed that fleet-wide monitoring through a \ac{VSOC} improves the detection of attacks originating from compromised software components. One remained neutral, and three participants were unable to assess the statement.
 
 Assessments of existing detection processes were more divided. Of ten assessable respondents, three agreed that current cybersecurity processes were effective enough to detect software supply-chain attacks, three disagreed, and four remained neutral. These responses suggest that confidence in existing detection capabilities was not uniform. They do not demonstrate that those capabilities were generally ineffective.
 
-Runtime intrusion detection, fleet-wide monitoring, and VSOC-based incident response were selected by three of eleven respondents in the prioritisation question. This lower selection frequency does not contradict the substantial agreement with the VSOC statement. It indicates that fewer respondents placed this combined option among their three highest priorities.
+Runtime intrusion detection, fleet-wide monitoring, and \ac{VSOC}-based incident response were selected by three of eleven respondents in the prioritisation question. This lower selection frequency does not contradict the substantial agreement with the \ac{VSOC} statement. It indicates that fewer respondents placed this combined option among their three highest priorities.
 
 The findings support the perceived relevance of fleet-level monitoring and coordinated response. However, the survey provides no measurements of detection accuracy, false-positive rates, response times, or resilience against adaptive attackers. The technical capabilities discussed in Section \ref{impl:run} therefore remain outside the scope of this evaluation.
 
@@ -98,18 +98,18 @@ These frequencies should not be interpreted as an effectiveness ranking. The res
 \subsubsection{Defense in Depth and Transferable Practices}
 \label{subsec:survey-transfer}
 
-Section \ref{impl:synth} combines complementary protective measures and discusses practices that can be adapted from other domains. All ten assessable respondents agreed that defense in depth is necessary. All ten able to assess the transfer statement also agreed that established enterprise IT security practices can be beneficial when adapted to the automotive software supply chain. These findings support the perceived relevance of the overall approach, but do not establish the effectiveness of particular combinations or adaptations.
+Section \ref{impl:synth} combines complementary protective measures and discusses practices that can be adapted from other domains. All ten assessable respondents agreed that defense in depth is necessary. All ten able to assess the transfer statement also agreed that established enterprise \ac{IT} security practices can be beneficial when adapted to the automotive software supply chain. These findings support the perceived relevance of the overall approach, but do not establish the effectiveness of particular combinations or adaptations.
 
-The prioritisation question provides an additional perspective on the synthesis. Secure deployment and OTA updates received eight of eleven selections. SBOM-based transparency and vulnerability management and Security-by-Design with automated testing each received seven. Segmentation, least privilege, and zero trust received four selections; runtime monitoring and incident response received three; supplier governance received one; and provenance and build attestations received none. These are priorities within the offered selection and not an effectiveness ranking. In particular, a low selection frequency does not establish that a measure is unnecessary.
+The prioritisation question provides an additional perspective on the synthesis. Secure deployment and \ac{OTA} updates received eight of eleven selections. \ac{SBOM}-based transparency and vulnerability management and Security-by-Design with automated testing each received seven. Segmentation, least privilege, and zero trust received four selections; runtime monitoring and incident response received three; supplier governance received one; and provenance and build attestations received none. These are priorities within the offered selection and not an effectiveness ranking. In particular, a low selection frequency does not establish that a measure is unnecessary.
 
 \subsection{Synthesis of the Evaluation}
 \label{sec:survey-synthesis}
 
-The survey supports the perceived practical relevance of the main protection categories in Section \ref{protstrat}. Secure updates, automated testing, segmentation, SBOMs, monitoring, and complementary security layers received substantial agreement among assessable respondents. Secure deployment, SBOM-based management, and Security-by-Design were also prominent in the prioritisation question. For future approaches, adaptive risk assessment received the most selections.
+The survey supports the perceived practical relevance of the main protection categories in Section \ref{protstrat}. Secure updates, automated testing, segmentation, \acp{SBOM}, monitoring, and complementary security layers received substantial agreement among assessable respondents. Secure deployment, \ac{SBOM}-based management, and Security-by-Design were also prominent in the prioritisation question. For future approaches, adaptive risk assessment received the most selections.
 
-The clearest distinction between perceived value and reported implementation concerns SBOMs and supplier assessments. The future importance of SBOMs was recognised by all eleven participants, whereas two of nine assessable respondents considered current use sufficient. Similarly, continuous supplier reassessment was generally viewed positively, while five of seven assessable respondents considered existing assessment frequency insufficient. These findings suggest potential implementation gaps that would require process evidence for confirmation. Other statements, particularly early security requirements, vulnerability remediation, and attack detection, received mixed or predominantly neutral assessments.
+The clearest distinction between perceived value and reported implementation concerns \acp{SBOM} and supplier assessments. The future importance of \acp{SBOM} was recognised by all eleven participants, whereas two of nine assessable respondents considered current use sufficient. Similarly, continuous supplier reassessment was generally viewed positively, while five of seven assessable respondents considered existing assessment frequency insufficient. These findings suggest potential implementation gaps that would require process evidence for confirmation. Other statements, particularly early security requirements, vulnerability remediation, and attack detection, received mixed or predominantly neutral assessments.
 
-For RQ2, the survey adds practitioners' assessments of preventive, detective, and reactive strategies. For RQ3, it supports the perceived value of adapting enterprise IT practices to the automotive domain. The concrete adaptations and technical mechanisms remain grounded in the literature-based analysis. The survey does not determine an optimal combination of controls or independently validate every mechanism described in Section \ref{protstrat}.
+For RQ2, the survey adds practitioners' assessments of preventive, detective, and reactive strategies. For RQ3, it supports the perceived value of adapting enterprise \ac{IT} practices to the automotive domain. The concrete adaptations and technical mechanisms remain grounded in the literature-based analysis. The survey does not determine an optimal combination of controls or independently validate every mechanism described in Section \ref{protstrat}.
 
 \subsection{Limitations}
 \label{sec:survey-limitations}
@@ -118,14 +118,14 @@ The evaluation is based on eleven participants and cannot establish industry-wid
 
 Responses reflect perceptions and professional experience rather than technical measurements or audited processes. Neutral answers do not demonstrate inadequate implementation, and an inability to assess a statement does not mean that a measure is absent. The changing number of assessable responses also limits direct comparisons between statements. Multiple-response selections reflect relative priorities under a selection limit; combined options do not reveal the contribution of each individual measure.
 
-Finally, the survey does not independently evaluate every detail of Section \ref{protstrat}. VEX, individual provenance frameworks, specific OTA safeguards, diagnostic interface controls, and quantum-based approaches are not separately assessed. The survey can therefore support a descriptive validation of the practical relevance of the main protection strategies, while conclusions about technical effectiveness, implementation feasibility, and specific automotive adaptations require additional evidence.
+Finally, the survey does not independently evaluate every detail of Section \ref{protstrat}. \ac{VEX}, individual provenance frameworks, specific \ac{OTA} safeguards, diagnostic interface controls, and quantum-based approaches are not separately assessed. The survey can therefore support a descriptive validation of the practical relevance of the main protection strategies, while conclusions about technical effectiveness, implementation feasibility, and specific automotive adaptations require additional evidence.
 
 \section{Evaluation of Software Complexity and Open-Source Adoption}
 \label{eval:oss}
 
 Section \ref{softcomp} investigated the increasing role of software and \ac{OSS} in modern vehicles from
 three complementary perspectives: existing literature, a longitudinal analysis of \ac{AAOS}
-versions 11--17, and publicly available FOSS disclosures from three Mercedes-Benz S-Class
+versions 11--17, and publicly available \ac{FOSS} disclosures from three Mercedes-Benz S-Class
 generations. The purpose of this section is to evaluate these findings jointly rather than treating
 the individual measurements as independent evidence of software complexity or cybersecurity
 risk.
@@ -165,7 +165,7 @@ this distinction is important because each additional dependency introduces furt
 that may need to be tracked throughout development and operation.
 
 The Mercedes-Benz disclosure analysis provides an independent but conceptually different
-indicator. The number of separately indexed FOSS licence sections increases from 20 for the
+indicator. The number of separately indexed \ac{FOSS} licence sections increases from 20 for the
 S-Class 221 to 102 for the 222 and 119 for the 223. In parallel, the number of explicit copyright
 statements increases from 3,036 to 41,714 and finally to 152,924. Even after normalization by
 document length, the number of explicit copyright statements per 100 pages increases from
@@ -175,13 +175,13 @@ These values cannot be interpreted as numbers of \ac{OSS} components. A licence 
 represent multiple software projects, while a single software project may generate numerous
 copyright statements. Furthermore, changes in compliance processes and documentation
 practices can influence the amount of published information. The results therefore measure the
-breadth and depth of the publicly observable FOSS disclosure rather than the exact software
+breadth and depth of the publicly observable \ac{FOSS} disclosure rather than the exact software
 composition of an individual vehicle.
 
 Despite these methodological differences, the two empirical analyses provide converging evidence.
 The \ac{AAOS} analysis indicates increasing diversity within an automotive software platform,
 while the Mercedes-Benz analysis shows a substantial expansion of the publicly documented
-FOSS footprint at the vehicle-manufacturer level. Neither metric alone establishes an increase
+\ac{FOSS} footprint at the vehicle-manufacturer level. Neither metric alone establishes an increase
 in software complexity in the strict software-engineering sense. Taken together with the existing
 literature, however, they support the broader conclusion that modern automotive software
 ecosystems incorporate an increasingly extensive and diverse set of software components and
@@ -250,14 +250,14 @@ documentation is valuable for licence compliance and provides evidence of \ac{OS
 it is not equivalent to a structured and machine-readable software inventory. For cybersecurity
 purposes, vulnerability management requires information that can be associated with concrete
 component versions and deployed product configurations. This distinction further motivates the
-use of structured \acp{SBOM} in addition to conventional FOSS licence disclosures.
+use of structured \acp{SBOM} in addition to conventional \ac{FOSS} licence disclosures.
 
 \subsection{Practitioner Perspective on Software Transparency}
 \label{eval:practitioner-perspective}
 
 The practitioner survey provides an additional perspective on the practical implications of the
 findings from Section \ref{softcomp}. It does not independently validate the measured growth of the
-\ac{AAOS} package ecosystem or the Mercedes-Benz FOSS disclosure footprint. Instead, it
+\ac{AAOS} package ecosystem or the Mercedes-Benz \ac{FOSS} disclosure footprint. Instead, it
 evaluates whether practitioners perceive the resulting need for software transparency and
 dependency management as relevant in their professional environment.
 
@@ -292,7 +292,7 @@ completeness of dependency information in practice.
 
 This practitioner perspective complements the empirical analyses. The \ac{AAOS} results show
 an increasingly diverse detectable software ecosystem, while the Mercedes-Benz disclosures
-demonstrate an increasing volume of publicly documented FOSS-related information. The survey
+demonstrate an increasing volume of publicly documented \ac{FOSS}-related information. The survey
 suggests that practitioners recognize the value of mechanisms intended to make such ecosystems
 more transparent, while their assessment of current transparency and implementation remains
 more heterogeneous. The combined evidence therefore supports treating software transparency
@@ -337,7 +337,7 @@ lifecycle-oriented protection strategy developed in Section \ref{protstrat}.
 The combined evaluation is subject to several limitations. First, the empirical measurements do
 not constitute direct measures of software complexity. The \ac{AAOS} package analysis measures
 software artifacts that can be detected by Syft, while the Mercedes-Benz analysis measures
-properties of published FOSS licence documentation. Terms such as increasing software
+properties of published \ac{FOSS} licence documentation. Terms such as increasing software
 complexity should therefore be interpreted cautiously. The analyses provide stronger evidence
 for increasing software scale, component diversity, and disclosure volume than for complexity
 in the formal software-engineering sense.
@@ -357,12 +357,12 @@ components during integration. The results can therefore demonstrate development
 common Android-based automotive platform but cannot quantify the complete software inventory
 or vulnerability exposure of an \ac{AAOS}-based production vehicle.
 
-Fourth, the Mercedes-Benz analysis depends on publicly available FOSS documentation. The
+Fourth, the Mercedes-Benz analysis depends on publicly available \ac{FOSS} documentation. The
 documents are intended primarily for licence and attribution purposes and are not \acp{SBOM}.
 They may aggregate different software systems, equipment options, and vehicle configurations.
 Changes in documentation policy, compliance processes, licence taxonomy, or disclosure
 granularity may influence the observed growth. Furthermore, because the documents provide no
-complete inventory of proprietary and open-source software, the relative proportion of \ac{OSS}
+complete inventory of proprietary and \ac{OSS}, the relative proportion of \ac{OSS}
 within each vehicle generation cannot be determined.
 
 The comparison is additionally restricted to the three S-Class generations for which documents

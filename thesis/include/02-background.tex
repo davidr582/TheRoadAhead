@@ -110,14 +110,14 @@ UN Regulation No.~156 complements these requirements by addressing software upda
 Software Update Management Systems. It requires manufacturers to establish
 controlled processes for managing software updates and includes requirements relevant to
 the safe and secure deployment of software throughout a vehicle's operational lifetime.
-This is particularly important for Software-Defined Vehicles, where software functionality
+This is particularly important for \acp{SDV}, where software functionality
 and security patches can be modified after production through \ac{OTA} updates
 \cite{UNECE_R156}.
 
 The geographical applicability of these regulations is relevant to the scope of this thesis.
 UN R155 and R156 were developed within the UNECE World Forum for Harmonization of
-Vehicle Regulations and are applied through the 1958 Agreement. Within the European
-Union, both regulations have been incorporated into the vehicle type-approval framework
+Vehicle Regulations and are applied through the 1958 Agreement. Within the
+\ac{EU}, both regulations have been incorporated into the vehicle type-approval framework
 and are mandatory for the relevant vehicle categories. Japan and the Republic of Korea have
 also introduced the UNECE cybersecurity requirements into their vehicle regulatory
 frameworks. Great Britain has likewise incorporated UN R155 and R156 into its type-approval
@@ -126,8 +126,8 @@ dates.
 
 Consequently, the regulatory perspective of this thesis primarily reflects automotive markets
 in which UN R155 and R156 are applicable or have been incorporated into national or regional
-vehicle type-approval requirements. Particular emphasis is therefore placed on the European
-Union, Japan, the Republic of Korea, and Great Britain. Findings concerning general software
+vehicle type-approval requirements. Particular emphasis is therefore placed on the
+\ac{EU}, Japan, the Republic of Korea, and Great Britain. Findings concerning general software
 supply chain security and ISO/SAE 21434 may also be applicable beyond these jurisdictions;
 however, regulatory conclusions should not automatically be transferred to markets governed
 by different automotive cybersecurity frameworks.
@@ -205,7 +205,7 @@ requirement for generating, processing, storing, and analyzing \ac{SBOM} data
 \cite{AutoISAC_SBOM2025}.
 
 Standardized machine-readable formats facilitate the exchange and automated processing of
-SBOM information. Common formats include \ac{SPDX} and
+\ac{SBOM} information. Common formats include \ac{SPDX} and
 CycloneDX. \ac{SBOM} data can further be combined with vulnerability information and
 \ac{VEX} statements to distinguish between the presence of
 a component associated with a known vulnerability and its actual relevance to a specific
@@ -224,13 +224,13 @@ the lifecycle of \acp{SDV} \cite{AutoISAC_SBOM2025}.
 Aftermarket components are devices or software systems that are integrated
 into a vehicle after its original production and are not necessarily developed
 or validated as part of the vehicle manufacturer's original architecture.
-Examples include wireless OBD-II dongles, diagnostic adapters, telematics
+Examples include wireless \ac{OBD}-II dongles, diagnostic adapters, telematics
 devices, fleet-management systems, and their associated mobile applications
 and cloud services. Although these components may provide useful diagnostic,
 monitoring, or remote-control functions, they can introduce additional trust
 relationships and communication interfaces into the vehicle ecosystem.
 
-Wireless OBD-II dongles are a particularly relevant example because they are
+Wireless \ac{OBD}-II dongles are a particularly relevant example because they are
 directly connected to the in-vehicle network while simultaneously exposing
 wireless interfaces such as Wi-Fi, Bluetooth, or Bluetooth Low Energy.
 Consequently, weaknesses in authentication, communication protocols, firmware,
