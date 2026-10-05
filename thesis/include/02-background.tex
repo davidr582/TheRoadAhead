@@ -9,6 +9,7 @@
 \label{sec:background}
 
 \section{Software-Defined Vehicles}
+\label{background:sdv}
 
 The automotive industry is undergoing a transition from predominantly hardware-oriented
 vehicle architectures toward \acp{SDV}, in which software increasingly determines vehicle
@@ -69,11 +70,13 @@ whose security properties must be understood and maintained.
 Consequently, cybersecurity for \acp{SDV} must consider the complete software lifecycle rather
 than only the state of the vehicle at the time of production. Software composition, external
 dependencies, updates, connected services, and supplier relationships remain relevant throughout
-development and operation. The following sections introduce the regulatory framework and the
+development and operation. Sections~\ref{background:standards-regulations} and
+\ref{background:software-supply-chain} introduce the regulatory framework and the
 automotive software supply chain in more detail, which form the basis for the protection
-strategies and empirical analyses presented in the subsequent chapters.
+strategies and empirical analyses presented in Chapter~\ref{sec:implementation}.
 
 \section{Automotive Cybersecurity Standards and Regulations}
+\label{background:standards-regulations}
 
 The increasing connectivity and software dependence of modern vehicles has led to the
 introduction of dedicated cybersecurity standards and regulatory requirements for the
@@ -130,6 +133,7 @@ however, regulatory conclusions should not automatically be transferred to marke
 by different automotive cybersecurity frameworks.
 
 \section{Automotive Software Supply Chain}
+\label{background:software-supply-chain}
 
 Modern \acp{SDV} depend on software originating from a large number of organizations and
 development ecosystems. Unlike traditional vehicle development, where the supply chain was
@@ -172,6 +176,7 @@ section therefore introduces \acp{SBOM} in more detail and discusses their role 
 software supply chain transparency and vulnerability management.
 
 \section{Software Bill of Materials}
+\label{background:sbom}
 
 The increasing use of third-party and \ac{OSS} in modern vehicles creates a need for
 greater transparency regarding the software components integrated into automotive systems. A
@@ -214,6 +219,7 @@ improving software transparency and supporting continuous cybersecurity activiti
 the lifecycle of \acp{SDV} \cite{AutoISAC_SBOM2025}.
 
 \section{Aftermarket Components and External Vehicle Interfaces}
+\label{background:aftermarket-interfaces}
 
 Aftermarket components are devices or software systems that are integrated
 into a vehicle after its original production and are not necessarily developed

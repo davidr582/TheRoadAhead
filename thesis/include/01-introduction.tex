@@ -14,6 +14,7 @@
 Systematic research review approaches based on the literature on automotive cybersecurity, software supply chains, \ac{SDV}s, \ac{SBOM}s, and supply-chain-based cyberattacks were employed in this study. Unlike an unstructured literature review, a \ac{SLR} ensures a comprehensive, transparent, and unbiased analysis of the existing body of research. The applied SLR methodology follows a predefined review protocol aligned with the principles of the PRISMA framework \cite{prisma} in order to guarantee methodological rigor and traceability throughout the research process. The objective of this study is to conduct a structured investigation of cybersecurity risks and challenges within modern automotive software supply chains. Particular focus is placed on the increasing dependency on third-party software, the growing complexity of software ecosystems in modern vehicles, and the resulting expansion of the attack surface in \acp{SDV}. To achieve this, relevant literature is systematically collected, evaluated, documented, and synthesized. Subsequently, the available literature on automotive supply chain cybersecurity is comprehensively analyzed to assess current attack vectors, existing mitigation and detection strategies, regulatory frameworks, and emerging challenges related to modern vehicle architectures and software-driven automotive ecosystems.
 
 \subsection{Research Questions}
+\label{intro:research-questions}
 Three research questions were formulated to guide the literature review. These form the basis for the research methodology and ensure the selection of relevant literature for a comprehensive analysis.
 \begin{itemize}
     \item \textbf{RQ1: }How do increasing software complexity, third-party dependencies, aftermarket components, and connected services affect the attack surface and cybersecurity risks of modern \ac{SDV}?
@@ -22,6 +23,7 @@ Three research questions were formulated to guide the literature review. These f
 \end{itemize}
 
 \subsection{Paper Selection Process}
+\label{intro:paper-selection}
 
 The literature used in this thesis was collected through two complementary approaches. First,
 a systematic literature review was conducted following the PRISMA framework in order to
@@ -34,6 +36,7 @@ The following section first describes the systematic literature review and its p
 process.
 
 \subsubsection{Systematic Literature Review Following PRISMA}
+\label{intro:prisma}
 
 A systematic literature review was conducted to obtain a structured and reproducible overview
 of recent research concerning cybersecurity risks and protection mechanisms in modern
@@ -110,7 +113,7 @@ qualitative synthesis.
     \centering
     \includegraphics[width=\linewidth]{thesis/images/prisma.png}
     \caption{PRISMA-based Paper Selection Process}
-    \label{fig:decfoss}
+    \label{fig:prisma}
 \end{figure}
 
 The resulting set of 31 publications constitutes the systematically selected academic foundation
@@ -122,6 +125,7 @@ documentation, and highly specific technical topics, were collected separately t
 targeted search process described in the following section.
 
 \subsubsection{Targeted Search for Supplementary Sources}
+\label{intro:targeted-search}
 
 The systematic literature review was complemented by a targeted search for additional sources.
 This supplementary search was conducted separately from the PRISMA-based selection process
@@ -163,6 +167,7 @@ supporting specific methodological and empirical aspects of this thesis.
 \subsection{Survey}
 \label{intro:survey}
 \subsubsection{Survey Design}
+\label{intro:survey-design}
 The survey was designed as an anonymous online questionnaire to complement the literature-based and empirical analyses with the perspective of automotive industry practitioners. Its purpose is not to derive cybersecurity risks or protection strategies from the survey responses themselves, nor to demonstrate their technical effectiveness. Instead, the survey serves two complementary roles in the evaluation. First, selected questions are used to assess the perceived practical relevance, reported implementation, and relative prioritisation of the protection strategies synthesized in Section \ref{protstrat}. Second, questions concerning software transparency, third-party dependencies, and SBOM adoption provide an additional practitioner perspective on the software-ecosystem findings presented in Section \ref{softcomp}. General threat-perception questions, the separate risk-prioritisation question, and open-ended responses provide descriptive context but are not used as independent validation of the research questions.
 
 Consistent with the scope of this thesis, the questionnaire focuses specifically on the automotive software supply chain. In this context, the software supply chain includes third-party and open-source software, software suppliers, libraries and transitive dependencies, development and build environments, software artifacts, and software deployment and update processes. General hardware supply-chain risks are outside the primary scope unless they directly affect the security of software components or \ac{SDV} architectures. This delimitation reflects the increasing dependency of \ac{SDV}s on externally developed software and complex software ecosystems \cite{NIST800161r1,Ilg:asys,Yu2026}.
@@ -182,6 +187,7 @@ Particular attention is also given to cybersecurity practices originating from e
 Finally, the questionnaire asks participants to prioritize the risks and protection strategies derived from the literature. The protection options are aligned with the synthesis presented in Section \ref{protstrat} and include supplier governance and secure development requirements, \ac{SBOM}- and \ac{VEX}-based software transparency and vulnerability management, software provenance and verifiable build attestations, Security-by-Design and automated security testing, secure software deployment and \ac{OTA} update mechanisms, fleet-wide monitoring and incident response, and architectural controls such as network segmentation, least privilege, and zero trust \cite{NIST800161r1,CISA2024SBOM,CISAVEX,SLSA12,inToto,NIST800218,SecVeh,10933699,NIST800207}. Emerging approaches identified in the literature, including data-driven intrusion detection, cyber threat intelligence, digital twins, and continuously updated cybersecurity risk assessments, are considered separately as potential future directions \cite{10.1145/3737294,10933699,9566277,vielberth,10.1145/3736130.3762687}. Open-ended questions provide participants with the opportunity to identify additional risks or protection mechanisms not represented by the predefined response options. The questionnaire was implemented using the SoSci Survey platform \cite{soscisurvey}.
 
 \subsubsection{Participant Recruitment and Requirements}
+\label{intro:survey-participants}
 Selected experts from industry and academia with relevant experience in automotive cybersecurity were invited to participate in the survey. To ensure that the responses were based on sufficient practical or research experience, participants were required to have at least one year of relevant professional experience. Of 13 recorded participants, 11 provided valid survey responses. Incomplete surveys and responses from participants with less than one year of experience were excluded from the analysis. The participants were not compensated and represented diverse professional backgrounds and levels of experience, as detailed in Table~\ref{tab:participant_roles} and Table~\ref{tab:participant_experience}. All survey data was collected anonymously and cannot be traced back to individual participants.
 
 \begin{table}[ht]
@@ -221,6 +227,7 @@ Selected experts from industry and academia with relevant experience in automoti
 \end{table}
 
 \subsubsection{Data Analysis}
+\label{intro:survey-analysis}
 The survey data were analyzed using the interactive programming environment Jupyter
 \cite{Jupyter2022}. Only responses fulfilling the inclusion criteria described above were included
 in the analysis, resulting in a final sample of 11 participants. Since the objective of the survey is
@@ -247,11 +254,12 @@ considered irrelevant or ineffective.
 Open-ended responses were reviewed qualitatively to identify additional context, risks, or
 protection mechanisms not represented by the predefined response options. These responses were
 not subjected to formal thematic coding or quantitative analysis and are retained in their original
-wording in the Appendix. Automated consistency checks were additionally applied during the
+wording in Appendix~\ref{chap:appendix}. Automated consistency checks were additionally applied during the
 analysis to verify response classifications, sample counts, and the selection limits of
 multiple-response questions.
 
 \subsubsection{Survey Limitations}
+\label{intro:survey-limitations}
 The primary limitation of the survey is the size and composition of the participant sample.
 Although all included participants have relevant professional or research experience, the final
 sample consists of only 11 respondents. Participants were recruited from a university research
@@ -283,7 +291,7 @@ considered important. The results therefore express relative priorities within t
 options rather than an effectiveness ranking.
 
 Finally, the questionnaire evaluates the main protection categories identified in this thesis but
-does not independently assess every individual mechanism discussed in Section~3.1. For example,
+does not independently assess every individual mechanism discussed in Section~\ref{protstrat}. For example,
 \ac{VEX}, individual software-provenance frameworks, specific \ac{OTA} safeguards, diagnostic
 interface controls, and individual emerging technologies are not evaluated separately. The survey
 therefore serves primarily to assess the perceived practical relevance and reported implementation
@@ -473,14 +481,14 @@ cybersecurity therefore emerge as central requirements for protecting modern \ac
 \section{Outline}
 \label{intro:outline}
 
-The remainder of this thesis is structured as follows. Chapter~2 introduces the background
+The remainder of this thesis is structured as follows. Chapter~\ref{sec:background} introduces the background
 required for the subsequent analysis. It presents the relevant automotive cybersecurity standards
 and regulations, describes the structure and challenges of the automotive software supply chain,
 introduces \acp{SBOM} as a mechanism for software transparency, and discusses aftermarket
 components and external vehicle interfaces as additional elements of the automotive attack
 surface.
 
-Chapter~3 presents the main technical and analytical contributions of this thesis. First, it
+Chapter~\ref{sec:implementation} presents the main technical and analytical contributions of this thesis. First, it
 examines protection strategies for modern \acp{SDV} throughout the software lifecycle,
 including secure software supply-chain practices, Security-by-Design, secure \ac{OTA} updates,
 runtime monitoring, architectural protection mechanisms, and transferable practices from
@@ -488,12 +496,12 @@ enterprise IT and general software engineering. Second, the chapter investigates
 of automotive software ecosystems through an analysis of \ac{AAOS} versions 11--17 and
 publicly available \ac{OSS} disclosures from three Mercedes-Benz S-Class generations.
 
-Chapter~4 evaluates the findings of Chapter~3. The practitioner survey is used to assess the
+Chapter~\ref{sec:evaluation} evaluates the findings of Chapter~\ref{sec:implementation}. The practitioner survey is used to assess the
 perceived practical relevance and reported implementation of the identified protection strategies.
 The empirical findings regarding software scale and \ac{OSS} adoption are subsequently evaluated
 by combining the literature, the \ac{AAOS} analysis, the Mercedes-Benz disclosures, and the
 practitioner perspective.
 
-Finally, Chapter~5 summarizes the main findings with respect to the research questions, discusses
+Finally, Chapter~\ref{sec:conclusion_and_future_work} summarizes the main findings with respect to the research questions, discusses
 the resulting conclusions, and identifies directions for future research. Supplementary survey
-material, including the questionnaire and response distributions, is provided in the Appendix.
+material, including the questionnaire and response distributions, is provided in Appendix~\ref{chap:appendix}.

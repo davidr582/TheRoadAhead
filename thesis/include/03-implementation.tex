@@ -44,11 +44,12 @@ This distinction is particularly relevant for evaluating the overall growth of \
 in modern vehicles. While the \ac{AAOS} analysis provides insight into the evolution of the common
 platform layer \ac{OSS} Android generations, it does not capture all software components introduced
 during \ac{OEM}- and supplier-specific vehicle integration. To complement this platform-level analysis,
-the following section examines publicly available \ac{OSS} license disclosures for
+Section~\ref{impl:oss} examines publicly available \ac{OSS} license disclosures for
 Mercedes-Benz S-Class vehicles. These disclosures provide an additional perspective on the
 open-source components incorporated at the vehicle-manufacturer and integration level.
 
 \subsubsection{Methodology}
+\label{impl:aaos-methodology}
 
 For each Android version, an Automotive-specific Android Open Source Project build was created using the corresponding \ac{AAOS} x86\_64 userdebug target. Since the naming scheme of the available build targets changed \ac{OSS} Android generations, the target appropriate for each respective version was selected. Table~\ref{tab:aaos_targets} summarizes the targets used in the analysis.
 
@@ -78,6 +79,7 @@ The generated \acp{SBOM} were subsequently processed to determine both the total
 Known vulnerabilities associated with the identified software components were analyzed using Grype version 0.116.0 \cite{AnchoreGrype}. To ensure consistency \ac{OSS} all \ac{AAOS} generations, the same locally installed Grype vulnerability database was used for the complete analysis. The database had schema version \texttt{v6.1.9} and was built on July 24, 2026 at 07:05:19 UTC. Fix availability and \ac{CVE} severity were subsequently extracted from the resulting vulnerability data. Using an identical vulnerability database for all analyzed releases is particularly important because vulnerability databases evolve continuously and a scan performed at a different point in time could produce different results for the same software artifact.
 
 \subsubsection{Evolution of Software Packages}
+\label{impl:aaos-packages}
 
 The comparison of the generated \acp{SBOM} reveals a substantial overall increase in the number of software packages detected \ac{OSS} the analyzed \ac{AAOS} generations. \ac{AAOS} 11 contains 208 package entries, followed by 322 in \ac{AAOS} 12 and 388 in \ac{AAOS} 13. A particularly pronounced increase can be observed between \ac{AAOS} 13 and \ac{AAOS} 14, where the number of detected packages rises to 594. Although the number temporarily decreases to 524 packages in \ac{AAOS} 15, it reaches the highest observed value of 653 packages in \ac{AAOS} 16 before decreasing again to 546 packages in \ac{AAOS} 17.
 
@@ -95,6 +97,7 @@ An even clearer development can be observed when considering unique package name
 The results therefore provide empirical support for the development described in the existing literature: modern automotive software platforms consist of increasingly extensive and heterogeneous software ecosystems. However, the number of identified packages should not be interpreted as a direct measure of software complexity. Package count does not capture factors such as source code size, dependency depth, architectural coupling, or the internal complexity of individual software components. Nevertheless, an increasing number of distinct packages increases the number of components that must be identified, maintained, monitored, updated, and evaluated for security vulnerabilities throughout the software lifecycle.
 
 \subsubsection{Evolution of Known Vulnerabilities}
+\label{impl:aaos-vulnerabilities}
 
 In addition to software composition, the analyzed \ac{AAOS} generations were examined with regard to known vulnerabilities associated with their software components. Grype version 0.116.0 was used to identify \acp{CVE} and to determine whether a known fix was available for each finding. To prevent multiple occurrences of the same \ac{CVE} within an \ac{AAOS} product from dominating the comparison, the analysis focuses on unique \ac{CVE} identifiers.
 
@@ -112,12 +115,14 @@ This result is particularly relevant when compared with the package analysis. De
 Several factors may contribute to this observation. Newer \ac{AAOS} releases may contain newer package versions in which previously disclosed vulnerabilities have already been addressed. Vulnerable packages may also have been replaced or removed between releases. Furthermore, the number of vulnerabilities reported by Grype depends on the ability to correctly identify packages and versions and to map them to entries contained in the underlying vulnerability database. The observed \ac{CVE} count should therefore be interpreted as the number of known and detectable vulnerabilities under the selected analysis conditions rather than as the absolute number of vulnerabilities contained within an \ac{AAOS} release.
 
 \subsubsection{Fix Availability}
+\label{impl:aaos-fix-availability}
 
 The vulnerability results were further categorized according to whether Grype reported an available fix. \ac{OSS} all analyzed \ac{AAOS} generations, the majority of identified vulnerabilities are associated with a known fix. In \ac{AAOS} 11, 5,563 of the 5,783 identified \acp{CVE} have an available fix, while 220 are reported without one. The number of vulnerabilities without an available fix decreases \ac{OSS} subsequent releases, reaching 72 in \ac{AAOS} 17.
 
 This distinction should not be interpreted as evidence that the corresponding vulnerabilities have already been remediated in the analyzed \ac{AAOS} builds. Instead, the ``fix available'' classification indicates that Grype's vulnerability data contains information about a software version in which the respective vulnerability has been addressed. Consequently, the metric primarily reflects the availability of known remediation paths rather than the actual patch status of the analyzed product.
 
 \subsubsection{Severity Distribution}
+\label{impl:aaos-severity}
 
 To further characterize the vulnerability landscape, the identified \acp{CVE} were grouped according to their reported severity and fix availability in Figure \ref{fig:CVEsev}.
 
@@ -135,6 +140,7 @@ Critical vulnerabilities show a different pattern. Their absolute number remains
 The severity analysis demonstrates that the overall decline in detected \acp{CVE} in recent \ac{AAOS} generations is largely driven by reductions in Medium- and High-severity vulnerabilities. Nevertheless, the presence of Critical findings \ac{OSS} all examined generations illustrates that newer software versions cannot automatically be considered secure solely because their total number of known vulnerabilities is lower.
 
 \subsubsection{Discussion}
+\label{impl:aaos-discussion}
 
 The combined analysis of software packages and known vulnerabilities reveals two distinct developments. First, the number and diversity of software packages contained within \ac{AAOS} increase considerably \ac{OSS} the analyzed generations. In particular, the development of unique package names indicates that newer releases incorporate an increasingly broad software ecosystem. This empirical observation is consistent with previous research describing the automotive domain as becoming increasingly software-intensive and dependent on complex ecosystems of open-source and third-party components \cite{painting, Yu2026}.
 
@@ -144,7 +150,7 @@ From a supply chain security perspective, an expanding component inventory remai
 
 The presented results must nevertheless be interpreted within the limitations of the applied methodology. Syft can only identify software components for which recognizable artifacts or package metadata are available in the analyzed product. Similarly, Grype can only identify known vulnerabilities that can be associated with the detected package and version information contained in its vulnerability database. A package for which no \ac{CVE} is reported must therefore not be interpreted as necessarily being free of vulnerabilities. The analysis consequently represents a comparison of detectable software composition and known vulnerability exposure rather than a complete security assessment of \ac{AAOS}.
 
-Finally, this \ac{AAOS} analysis should therefore be understood as a platform-level analysis rather than as a complete inventory of production-vehicle software. Although the increasing number of unique packages provides evidence for an expanding software ecosystem within the Android-based automotive platform, additional software is introduced through \ac{OEM}-specific integration and supplier developed components. The following section therefore complements the \ac{AAOS} analysis by examining \ac{OOS} disclosures from Mercedes-Benz S-Class vehicles in order to investigate the software components that become visible at the vehicle-manufacturer level.
+Finally, this \ac{AAOS} analysis should therefore be understood as a platform-level analysis rather than as a complete inventory of production-vehicle software. Although the increasing number of unique packages provides evidence for an expanding software ecosystem within the Android-based automotive platform, additional software is introduced through \ac{OEM}-specific integration and supplier developed components. Section~\ref{impl:oss} therefore complements the \ac{AAOS} analysis by examining \ac{OOS} disclosures from Mercedes-Benz S-Class vehicles in order to investigate the software components that become visible at the vehicle-manufacturer level.
 
 \subsection{Analysis of \ac{OSS} Disclosures in Mercedes-Benz S-Class Vehicles}
 \label{impl:oss}
@@ -159,7 +165,7 @@ and other software-controlled vehicle systems.
 To complement the platform-level \ac{AAOS} analysis with information originating from an actual
 vehicle manufacturer, publicly available \ac{FOSS} licence
 documentation for different generations of the Mercedes-Benz S-Class was examined. Unlike
-the SPDX \acp{SBOM} generated for \ac{AAOS} in the previous section, these documents do not constitute
+the SPDX \acp{SBOM} generated for \ac{AAOS} in Section~\ref{impl:aaos}, these documents do not constitute
 machine-readable \acp{SBOM}. Instead, they provide licence and copyright
 information for \ac{OSS} used within vehicle systems and, depending on the
 document, associate licence families or software-related notices with particular vehicle
@@ -173,6 +179,7 @@ the disclosures provide an additional observable source for investigating the pr
 development of \ac{OSS} at the vehicle-manufacturer and integration level.
 
 \subsubsection{Data Collection Methodology}
+\label{impl:oss-methodology}
 
 The Mercedes-Benz \ac{FOSS} documentation is provided on a vehicle-specific basis. To retrieve
 licence documents for different S-Class generations without using identifiers belonging to
@@ -203,6 +210,7 @@ therefore restricted to the three generations for which documentation could be o
 consistent retrieval process.
 
 \subsubsection{Evolution of the Disclosed \ac{FOSS} Footprint}
+\label{impl:oss-footprint}
 
 To investigate how the observable \ac{OSS} footprint evolved \ac{OSS} successive
 S-Class generations, the licence documentation of the model series 221, 222, and 223 was
@@ -240,6 +248,7 @@ licence family. The metric therefore measures the breadth and granularity of the
 \ac{FOSS} licence catalogue rather than the actual package count of the respective vehicle.
 
 \subsubsection{Growth of Copyright and Attribution Information}
+\label{impl:oss-copyright}
 
 A second indicator was derived from explicit copyright statements within the individual
 licence sections. To avoid inflating the results through generic references to copyright
@@ -269,6 +278,7 @@ copyright statements should therefore be understood as a measure of disclosure v
 documentation complexity rather than as a direct count of \ac{OSS} components.
 
 \subsubsection{Normalization by Document Size}
+\label{impl:oss-normalization}
 
 One possible explanation for the increase in copyright statements is the substantial growth
 in the size of the licence documents themselves. The analysed documents increase from
@@ -296,6 +306,7 @@ the observable \ac{FOSS} disclosure footprint and its documentation complexity i
 the examined generations.
 
 \subsubsection{Licence Catalogue Continuity}
+\label{impl:oss-licence-continuity}
 
 To further examine whether the larger licence catalogues primarily resulted from replacing
 existing entries or from adding further disclosed software and licence categories, the
@@ -330,6 +341,7 @@ that the \ac{FOSS} disclosure landscape is not static but changes considerably b
 successive vehicle generations.
 
 \subsubsection{Interpretation and Limitations}
+\label{impl:oss-limitations}
 
 Taken together, the analysed licence disclosures provide strong quantitative evidence for
 a substantial increase in the publicly documented \ac{FOSS} footprint \ac{OSS} the examined
@@ -480,7 +492,7 @@ automotive software supply chain. Effective protection requires the
 combination of organizational governance, secure development processes,
 technical integrity controls, and continuous monitoring.
 
-The protection strategies summarized in Table~\ref{tab:best_practices} do not all originate
+The protection strategies summarized in Table~\ref{tab:strategy-synthesis} do not all originate
 from enterprise IT. In particular, continuous monitoring and incident response as well as
 network segmentation, least-privilege access control, and zero-trust principles represent
 established practices from enterprise IT and conventional IT security. Their application to
@@ -491,7 +503,7 @@ supply-chain security. \ac{SBOM} and \ac{VEX}-based vulnerability management as 
 provenance and verifiable build attestations belong mainly to this category. Supplier governance
 and secure development requirements, as well as secure software update processes, combine
 practices from general IT and software engineering with automotive-specific requirements.
-Consequently, the strategies presented in Table~\ref{tab:best_practices} represent a combination
+Consequently, the strategies presented in Table~\ref{tab:strategy-synthesis} represent a combination
 of transferable enterprise IT practices, general software supply-chain security mechanisms,
 and automotive-specific cybersecurity measures.
 
