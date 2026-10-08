@@ -111,14 +111,47 @@ The clearest distinction between perceived value and reported implementation con
 
 For RQ2, the survey adds practitioners' assessments of preventive, detective, and reactive strategies. For RQ3, it supports the perceived value of adapting enterprise \ac{IT} practices to the automotive domain. The concrete adaptations and technical mechanisms remain grounded in the literature-based analysis. The survey does not determine an optimal combination of controls or independently validate every mechanism described in Section \ref{protstrat}.
 
-\subsection{Limitations}
+\subsection{Survey Limitations}
 \label{sec:survey-limitations}
 
-The evaluation is based on eleven participants and cannot establish industry-wide consensus. The sample is concentrated in cybersecurity and quality management or testing, with limited coverage of other professional roles. No random sampling design is established by the available data. Counts and denominators are therefore reported explicitly, and findings are interpreted only as assessments within this sample.
+The primary limitation of the survey is the size and composition of the participant sample.
+Although all included participants have relevant professional or research experience, the final
+sample consists of only eleven respondents. Participants were predominantly based in Germany,
+which introduces a potential geographical bias and may limit the applicability of the findings
+to other national and regional contexts. The sample does not constitute a random or representative
+cross-section of the automotive industry and cannot be used to establish industry-wide consensus
+or adoption rates. Counts and denominators are therefore reported explicitly, and findings are
+interpreted only as assessments within this sample.
 
-Responses reflect perceptions and professional experience rather than technical measurements or audited processes. Neutral answers do not demonstrate inadequate implementation, and an inability to assess a statement does not mean that a measure is absent. The changing number of assessable responses also limits direct comparisons between statements. Multiple-response selections reflect relative priorities under a selection limit; combined options do not reveal the contribution of each individual measure.
+The professional backgrounds are also unevenly distributed. Five participants work primarily in
+cybersecurity and four in quality management or testing, while software development and \ac{IT}
+infrastructure are each represented by one participant. Furthermore, most participants have
+between one and six years of automotive experience. Consequently, perspectives from other
+relevant stakeholders, such as \acp{OEM}, suppliers at different tiers, software platform providers,
+or practitioners with substantially longer professional experience, may not be represented
+sufficiently.
 
-Finally, the survey does not independently evaluate every detail of Section \ref{protstrat}. \ac{VEX}, individual provenance frameworks, specific \ac{OTA} safeguards, diagnostic interface controls, and quantum-based approaches are not separately assessed. The survey can therefore support a descriptive validation of the practical relevance of the main protection strategies, while conclusions about technical effectiveness, implementation feasibility, and specific automotive adaptations require additional evidence.
+Responses reflect perceptions and professional experience rather than technical measurements or
+audited processes. Statements regarding implementation therefore cannot demonstrate actual
+deployment or technical effectiveness. Neutral answers do not demonstrate inadequate implementation,
+and an inability to assess a statement does not mean that a measure is absent. Some topics,
+particularly supplier processes, transitive dependencies, and organizational security practices,
+may not be visible to participants outside the corresponding area of responsibility. The changing
+number of assessable responses also limits direct comparisons between statements.
+
+The interpretation of the prioritisation questions is constrained by the predefined selection
+limits. Selection frequencies indicate relative priorities within the provided set of choices;
+options selected less frequently received lower priority among respondents. Combined options
+do not reveal the contribution of each individual measure.
+
+Finally, the questionnaire evaluates the main protection categories identified in this thesis but
+does not independently assess every mechanism discussed in Section~\ref{protstrat}. For example,
+\ac{VEX}, individual software-provenance frameworks, specific \ac{OTA} safeguards, diagnostic
+interface controls, and individual emerging technologies such as quantum-based approaches are
+not separately assessed. The survey therefore serves primarily to assess the perceived practical
+relevance and reported implementation of the literature-derived findings. Conclusions regarding
+technical effectiveness, implementation feasibility, and specific automotive adaptations remain
+dependent on the literature and technical analyses.
 
 \section{Evaluation of Software Complexity and Open-Source Adoption}
 \label{eval:oss}
@@ -379,11 +412,9 @@ this does not make the underlying disclosure history identical. The lower number
 of improving software security.
 
 Finally, the survey provides practitioner perceptions rather than independent technical validation.
-Its sample consists of eleven valid participants and cannot be considered representative of the
-automotive industry as a whole. In particular, unable-to-assess and neutral responses must not
-be interpreted as evidence that corresponding processes or information are absent. The survey
-is therefore used to complement the technical analyses with an indication of perceived practical
-relevance, not to establish industry-wide adoption rates.
+The survey limitations discussed in Section~\ref{sec:survey-limitations} also apply to this
+evaluation. The survey is therefore used to complement the technical analyses with an indication
+of perceived practical relevance, not to establish industry-wide adoption rates.
 
 Within these limitations, the combination of literature, reproducible \ac{AAOS} analysis,
 manufacturer disclosures, and practitioner responses provides complementary evidence for an
