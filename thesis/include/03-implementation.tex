@@ -38,7 +38,7 @@ The increasing importance of open-source and third-party software is also visibl
 
 Taken together, the existing literature indicates two parallel developments: the overall volume and functional significance of software within vehicles are increasing, while open-source and externally developed components are becoming an increasingly relevant part of the automotive software ecosystem. However, the literature primarily describes these developments at an aggregated level. The following analyses therefore examine whether these trends can also be observed directly in publicly available \ac{OSS} disclosures from automotive manufacturers and in the evolution of \ac{AAOS} between versions 11 and 17.
 
-\subsection{Analysis of Android Automotive OS Versions 11--17}
+\subsection{Analysis of \ac{AAOS} Versions 11--17}
 \label{impl:aaos}
 
 To complement the findings from existing literature with an empirical analysis, \ac{AAOS} versions 11 through 17 were examined with regard to their software composition and known vulnerability exposure. The objective of this analysis is to investigate whether the evolution of \ac{AAOS} provides observable evidence for an increasing number and diversity of software components and to assess how the associated vulnerability landscape develops \ac{OSS} different \ac{AAOS} generations.
@@ -396,7 +396,7 @@ two independent indicators supporting the broader literature-based observation t
 \ac{OSS} is becoming an increasingly significant part of modern automotive
 software ecosystems.
 
-\section{Protection Strategies for Modern Software-Defined Vehicles}
+\section{Protection Strategies for Modern \acp{SDV}}
 \label{protstrat}
 The increasing software complexity and connectivity of modern \ac{SDV} have significantly expanded the automotive attack surface, making cybersecurity a critical aspect throughout the entire vehicle lifecycle. Cyberattacks can target various stages of the automotive software supply chain, ranging from the development of software components and third-party libraries to \ac{OTA} updates and runtime communication within the vehicle. Traditional perimeter-based security mechanisms are no longer sufficient to protect these highly interconnected systems.
 
@@ -473,7 +473,7 @@ The results of security monitoring must ultimately be connected to structured vu
 
 Runtime protection and continuous monitoring therefore form an essential layer of a defense-in-depth strategy for \acp{SDV}. In-vehicle detection mechanisms provide immediate visibility into suspicious communication, while centralized \ac{VSOC} capabilities enable fleet-wide correlation, threat analysis, and coordinated incident response. Nevertheless, the resilience of these mechanisms must be assessed continuously, as detection systems themselves may become targets of increasingly sophisticated attackers \cite{10.1145/3737294, 10.1145/3658644.3690267, 10933699}.
 
-\subsection{Secure Software-Defined Vehicle Architecture}
+\subsection{Secure \ac{SDV} Architecture}
 \label{impl:secarch}
 The transition toward \acp{SDV} is accompanied by a fundamental change in vehicle architecture. Traditionally, individual vehicle functions were implemented on numerous dedicated \acp{ECU}. In contrast, modern \ac{SDV} architectures increasingly consolidate software functions on centralized or zonal computing platforms and connect them through high-performance communication networks. This consolidation enables greater software flexibility, reusable vehicle functions, and continuous feature development. At the same time, the increasing interconnection of software components, communication interfaces, and external services creates additional dependencies and enlarges the potential attack surface \cite{Ilg:asys}.
 
