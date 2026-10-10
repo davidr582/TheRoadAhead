@@ -8,6 +8,17 @@ connect existing research with observations of software composition,
 known vulnerability exposure, and practitioners' assessments of
 software supply-chain cybersecurity.
 
+The empirical component addresses RQ1 through two complementary analyses.
+First, \ac{AAOS} versions 11--17 are examined using \ac{SBOM} generation and
+vulnerability scanning to compare software composition, package diversity,
+and known vulnerability exposure across releases. Second, publicly available
+\ac{FOSS} disclosures from three Mercedes-Benz S-Class generations are
+compared to investigate changes in the documented open-source software
+footprint. The \ac{AAOS} analysis provides a reproducible platform-level
+perspective, while the Mercedes-Benz disclosures add a manufacturer-level
+perspective. Neither dataset represents the complete software inventory
+of a production vehicle.
+
 Section~\ref{intro:research-questions} defines the three research
 questions guiding the investigation. Section~\ref{intro:paper-selection}
 describes the identification and selection of academic literature and
@@ -29,6 +40,59 @@ its respective scope.
     \item \textbf{RQ2: }What preventive, detective, and reactive strategies are available to mitigate cybersecurity risks throughout the lifecycle of modern \acp{SDV}?
     \item \textbf{RQ3: }Which cybersecurity best practices from other industries can be transferred to the automotive domain, and how must they be adapted to the specific requirements of \acp{SDV}?
 \end{itemize}
+
+Figure~\ref{fig:methods-research-questions} summarizes how the methods contribute
+to the three research questions. The literature review and supplementary sources
+inform all three questions, while the two empirical analyses contribute to RQ1.
+The survey adds complementary practitioner perspectives on software transparency,
+protection strategies, and transferable practices. For RQ3, the concrete adaptations
+to the automotive domain remain grounded in the literature-based analysis.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        font=\small\linespread{1.05}\selectfont,
+        method/.style={draw=black!65, fill=black!3, rounded corners=2pt,
+            text width=4.6cm, align=center, inner sep=7pt, minimum height=1.2cm},
+        question/.style={draw=black!75, fill=black!7, rounded corners=2pt,
+            text width=4.2cm, align=center, inner sep=7pt, minimum height=1.4cm},
+        contribution/.style={-{Stealth[length=2mm]}, semithick, draw=black!75},
+        perspective/.style={contribution, dashed,
+            preaction={draw=white, solid, line width=2.5pt}}
+    ]
+        \node[font=\small\bfseries] at (0,1.4) {Research methods};
+        \node[font=\small\bfseries] at (8,1.4) {Research questions};
+
+        \node[method] (aaos) at (0,0) {\textbf{\acs*{AAOS} analysis}\\
+            Versions 11--17\\\acs*{SBOM} generation and vulnerability scanning};
+        \node[method] (foss) at (0,-2.2) {\textbf{\acs*{FOSS} disclosure analysis}\\
+            Three Mercedes-Benz S-Class generations};
+        \node[method] (literature) at (0,-4.4) {\textbf{Literature research}\\
+            Systematic review and\\targeted search for\\supplementary sources};
+        \node[method] (survey) at (0,-6.6) {\textbf{Practitioner survey}\\
+            Perceived relevance,\\reported implementation,\\and prioritisation};
+
+        \node[question] (rq1) at (8,-0.8) {\textbf{RQ1}\\
+            Attack surface and cybersecurity risks};
+        \node[question] (rq2) at (8,-3.8) {\textbf{RQ2}\\
+            Preventive, detective,\\and reactive\\protection strategies};
+        \node[question] (rq3) at (8,-6.8) {\textbf{RQ3}\\
+            Transferable practices and automotive adaptations};
+
+        \draw[contribution] (aaos.east) -- ([yshift=15pt]rq1.west);
+        \draw[contribution] (foss.east) -- ([yshift=5pt]rq1.west);
+        \draw[contribution] (literature.east) -- ([yshift=-5pt]rq1.west);
+        \draw[contribution] (literature.east) -- ([yshift=6pt]rq2.west);
+        \draw[contribution] (literature.east) -- ([yshift=6pt]rq3.west);
+        \draw[perspective] (survey.east) -- ([yshift=-15pt]rq1.west);
+        \draw[perspective] (survey.east) -- ([yshift=-12pt]rq2.west);
+        \draw[perspective] (survey.east) -- ([yshift=-12pt]rq3.west);
+    \end{tikzpicture}
+    \caption{Contribution of the research methods to the research questions.
+        Solid arrows indicate literature-based or empirical contributions;
+        dashed arrows indicate complementary practitioner perspectives.}
+    \label{fig:methods-research-questions}
+\end{figure}
 
 \section{Paper Selection Process}
 \label{intro:paper-selection}
@@ -186,7 +250,7 @@ The first thematic section addresses the perceived automotive cybersecurity thre
 
 A second group of questions focuses on third-party software, supplier dependencies, and software transparency. These items address the increasing use of externally developed software, limited visibility across multiple supplier tiers, and the traceability of software components throughout the automotive software supply chain \cite{NIST800161r1,Grimm20231904,Yu2026}. A dedicated section further examines the role of \acp{SBOM}. Existing literature identifies maintained and accurate \acp{SBOM} as an important foundation for software component transparency and vulnerability management \cite{CISA2024SBOM,Yu2026}. Consequently, established \ac{SBOM} quality characteristics such as completeness, accuracy, and freshness are treated as literature-supported requirements rather than being independently validated through a single survey statement. Instead, the questionnaire focuses on practitioners' assessment of the practical usefulness and current adoption of \acp{SBOM}, the effort required for their maintenance, and the extent to which transitive dependencies are represented. The combination of \ac{SBOM} information with vulnerability and exploitability context, for example through \ac{VEX}, is additionally considered as part of the literature-derived software supply-chain protection strategies \cite{CISA2024SBOM,CISAVEX}.
 
-Another section evaluates the practical implementation of established automotive cybersecurity requirements. The underlying topics are based primarily on ISO/SAE 21434 and the lifecycle-oriented cybersecurity requirements of UN Regulation No. 155 \cite{ISO21434,Grimm20231904,UNECE_R155}. These frameworks establish cybersecurity as a lifecycle activity involving development, supplier management, validation, operation, and post-production activities. Rather than asking participants whether these established requirements are generally appropriate, the survey focuses on whether they are perceived as being implemented sufficiently well in practice. The corresponding statements are therefore phrased from the respondents' professional experience and assess, among other aspects, whether cybersecurity requirements are considered early enough during the development of \acp{SDV}, whether cybersecurity requirements for software suppliers are defined sufficiently clearly, whether software suppliers are assessed adequately, and whether vulnerabilities and cybersecurity incidents involving third-party software are addressed sufficiently quickly. This distinction allows the survey to examine a potential gap between the processes established by automotive cybersecurity standards and regulations and their perceived implementation in practice.
+Another section evaluates the practical implementation of established automotive cybersecurity requirements. The underlying topics are based primarily on ISO/SAE 21434 and the lifecycle-oriented cybersecurity requirements of UN~R155 \cite{ISO21434,Grimm20231904,UNECE_R155}. These frameworks establish cybersecurity as a lifecycle activity involving development, supplier management, validation, operation, and post-production activities. Rather than asking participants whether these established requirements are generally appropriate, the survey focuses on whether they are perceived as being implemented sufficiently well in practice. The corresponding statements are therefore phrased from the respondents' professional experience and assess, among other aspects, whether cybersecurity requirements are considered early enough during the development of \acp{SDV}, whether cybersecurity requirements for software suppliers are defined sufficiently clearly, whether software suppliers are assessed adequately, and whether vulnerabilities and cybersecurity incidents involving third-party software are addressed sufficiently quickly. This distinction allows the survey to examine a potential gap between the processes established by automotive cybersecurity standards and regulations and their perceived implementation in practice.
 
 The section on protection strategies and future cybersecurity practices is directly derived from the approaches identified and discussed in Section \ref{protstrat}. Security-by-Design and the integration of automated security testing throughout the \ac{SDLC} are based on established secure development and automotive cybersecurity engineering practices \cite{NIST800218,bergler,Grimm20231904}. Secure software deployment and \ac{OTA} update mechanisms address the authenticity and integrity of software throughout the operational lifecycle of \acp{SDV} \cite{Iyieke2025,SecVeh,R156}. Runtime protection is represented through continuous monitoring and fleet-wide analysis using a \ac{VSOC}, connecting vehicle telemetry and threat intelligence to detection and incident-response processes \cite{10933699,NIST80061r3}. Architectural protection measures include network segmentation, least privilege, and zero-trust principles, which aim to restrict unauthorized communication and limit the potential impact of compromised software components \cite{Ilg:asys,NIST800207}.
 

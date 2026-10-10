@@ -402,7 +402,7 @@ The increasing software complexity and connectivity of modern \ac{SDV} have sign
 
 To address these challenges, automotive cybersecurity requires a comprehensive defense-in-depth strategy that integrates security measures across all phases of the software lifecycle. This includes securing the software supply chain, applying security-by-design principles during development, ensuring the integrity and authenticity of software updates, continuously monitoring vehicle systems during operation, and designing resilient \ac{SDV} architectures capable of mitigating evolving cyber threats.
 
-This chapter presents the most relevant protection strategies for modern \ac{SDV} identified in the current literature. The presented approaches are structured according to the different stages of the software lifecycle and the underlying vehicle architecture. Particular emphasis is placed on measures that enhance software supply chain security, support compliance with emerging automotive cybersecurity standards such as ISO/SAE 21434 and UN Regulations No. 155 and 156 developed under UNECE WP.29, and improve the overall cyber resilience of future \ac{SDV} \cite{ISO21434, UNECE_R155, UNECE_R156}.
+This chapter presents the most relevant protection strategies for modern \ac{SDV} identified in the current literature. The presented approaches are structured according to the different stages of the software lifecycle and the underlying vehicle architecture. Particular emphasis is placed on measures that enhance software supply chain security, support compliance with emerging automotive cybersecurity standards such as ISO/SAE 21434 and UN~R155 and UN~R156 developed under UNECE WP.29, and improve the overall cyber resilience of future \ac{SDV} \cite{ISO21434, UNECE_R155, UNECE_R156}.
 
 \subsection{Secure Software Supply Chain}
 \label{impl:secsoft}
@@ -435,7 +435,7 @@ Recent research further extends traditional \ac{TARA} methodologies by incorpora
 
 ISO/SAE 21434 provides the internationally recognized framework for managing cybersecurity risks throughout the complete vehicle lifecycle. Rather than prescribing individual security mechanisms, the standard defines a structured cybersecurity engineering process that integrates risk management into system development, production, operation, maintenance, and decommissioning.
 
-The standard emphasizes continuous cybersecurity activities, including cybersecurity management, secure product development, supplier management, cybersecurity validation, and post-production monitoring. Consequently, ISO/SAE 21434 serves as the organizational foundation for implementing Security-by-Design within modern automotive software ecosystems and supports compliance with regulatory requirements such as UN Regulation No. 155. \cite{Grimm20231904, cyberroad}
+The standard emphasizes continuous cybersecurity activities, including cybersecurity management, secure product development, supplier management, cybersecurity validation, and post-production monitoring. Consequently, ISO/SAE 21434 serves as the organizational foundation for implementing Security-by-Design within modern automotive software ecosystems and supports compliance with regulatory requirements such as UN~R155. \cite{Grimm20231904, cyberroad}
 
 Because \acp{SDV} continuously receive new software features and security patches throughout their operational lifetime, cybersecurity cannot end after vehicle production. Modern development practices therefore increasingly integrate DevSecOps principles, where security testing, vulnerability assessment, and compliance verification are automated throughout continuous integration and deployment pipelines. \cite{SecVeh, bergler}
 
@@ -450,7 +450,7 @@ To mitigate these risks, \ac{OTA} updates must guarantee the authenticity, integ
 
 Beyond protecting software during transmission, modern \ac{OTA} systems require secure update management throughout the entire deployment lifecycle. Before installation, vehicles must verify software authenticity, compatibility, and version consistency to prevent rollback attacks and unauthorized firmware installation. Secure boot mechanisms establish a chain of trust by ensuring that only authenticated software is executed after system startup. Furthermore, rollback protection prevents attackers from reinstalling outdated firmware versions containing known vulnerabilities. \cite{Iyieke2025, SecVeh}
 
-In addition to technical protection mechanisms, secure software deployment requires comprehensive organizational processes and regulatory compliance. International standards such as ISO/SAE 21434 require cybersecurity considerations throughout the software lifecycle, while UNECE R156 defines mandatory requirements for Software Update Management Systems \cite{ISO21434, UNECE_R156}. Together, these frameworks ensure that software updates are securely developed, validated, distributed, and monitored throughout the operational lifetime of \acp{SDV}. \cite{Grimm20231904, R156}
+In addition to technical protection mechanisms, secure software deployment requires comprehensive organizational processes and regulatory compliance. International standards such as ISO/SAE 21434 require cybersecurity considerations throughout the software lifecycle, while UN~R156 defines mandatory requirements for Software Update Management Systems \cite{ISO21434, UNECE_R156}. Together, these frameworks ensure that software updates are securely developed, validated, distributed, and monitored throughout the operational lifetime of \acp{SDV}. \cite{Grimm20231904, R156}
 
 Consequently, secure \ac{OTA} deployment is no longer solely a mechanism for delivering new software functionality but has become a fundamental cybersecurity process for maintaining the long-term security and resilience of modern vehicles.
 
@@ -583,7 +583,7 @@ and automotive-specific cybersecurity measures.
         installation or rollback. &
         Secure release and update-management practices require additional
         automotive validation, compatibility checks, and compliance with
-        UN Regulation No. 156 \cite{Iyieke2025,SecVeh,R156}. \\
+        UN~R156 \cite{Iyieke2025,SecVeh,R156}. \\
 
         Fleet monitoring and incident response &
         Operation &

@@ -18,6 +18,8 @@
 % Acronym
 \usepackage[nolist]{acronym}
 \usepackage{pdfpages}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 
 \acrodef{AUX}{Auxiliary}
 \acrodef{BSI}{Federal Office for Information Security}
@@ -87,7 +89,7 @@ author, unless stated otherwise, who has ensured that all material presented ref
 The author takes full responsibility for the content of this thesis.
 
 \makeabstract{
-Software-Defined Vehicles (SDVs) sind zunehmend von komplexen Softwareökosystemen, Open-Source-Komponenten, Abhängigkeiten von Drittanbietern und kontinuierlichen Software-Updates abhängig. Diese Arbeit untersucht die daraus entstehenden Cybersicherheitsrisiken innerhalb der automobilen Software-Lieferkette und analysiert geeignete Schutzmaßnahmen im regulatorischen und technischen Kontext von ISO/SAE 21434 sowie den UN-Regulierungen Nr.~155 und 156.
+Software-Defined Vehicles (SDVs) sind zunehmend von komplexen Softwareökosystemen, Open-Source-Komponenten, Abhängigkeiten von Drittanbietern und kontinuierlichen Software-Updates abhängig. Diese Arbeit untersucht die daraus entstehenden Cybersicherheitsrisiken innerhalb der automobilen Software-Lieferkette und analysiert geeignete Schutzmaßnahmen im regulatorischen und technischen Kontext von ISO/SAE 21434 sowie UN~R155 und UN~R156.
 
 Die Methodik kombiniert eine systematische Literaturrecherche und die gezielte Suche nach ergänzenden Quellen mit empirischen Softwareanalysen und einer Expertenumfrage. Die Android Automotive Operating System (AAOS) Versionen 11--17 werden mithilfe der Generierung von Software Bills of Materials (SBOMs) und Schwachstellenanalysen untersucht. Ergänzend werden öffentlich verfügbare Open Source Software (OSS) Dokumentationen aus drei Generationen der Mercedes-Benz S-Klasse verglichen. Die Expertenumfrage erfasst die wahrgenommene praktische Relevanz, die berichtete Umsetzung und die Priorisierung der aus der Literatur abgeleiteten Schutzmaßnahmen sowie Einschätzungen zur Softwaretransparenz.
 
@@ -95,7 +97,7 @@ Die Ergebnisse zeigen eine zunehmende Vielfalt erkennbarer Softwarepakete in AAO
 
 Damit liefert die Arbeit eine strukturierte Grundlage für die Entwicklung von Cybersicherheitsstrategien, die Softwaretransparenz und aufeinander abgestimmte Schutzmaßnahmen über den gesamten Lebenszyklus moderner SDVs verbinden.
 }
-{Software-Defined Vehicles (SDVs) increasingly depend on complex software ecosystems, open-source components, third-party dependencies, and continuous software updates. This thesis investigates the resulting cybersecurity risks in the automotive software supply chain and analyzes suitable protection strategies within the regulatory and engineering context of ISO/SAE 21434 and UN Regulations No.~155 and 156.
+{Software-Defined Vehicles (SDVs) increasingly depend on complex software ecosystems, open-source components, third-party dependencies, and continuous software updates. This thesis investigates the resulting cybersecurity risks in the automotive software supply chain and analyzes suitable protection strategies within the regulatory and engineering context of ISO/SAE 21434 and UN~R155 and UN~R156.
 
 The methodology combines a systematic literature review and a targeted search for supplementary sources with empirical software analyses and an expert survey. Android Automotive Operating System (AAOS) versions 11--17 are examined using Software Bill of Materials (SBOM) generation and vulnerability analysis. In addition, publicly available Open Source Software (OSS) disclosures from three Mercedes-Benz S-Class generations are compared. The expert survey assesses the perceived practical relevance, reported implementation, and prioritization of the literature-derived protection strategies, as well as practitioners' perspectives on software transparency.
 
