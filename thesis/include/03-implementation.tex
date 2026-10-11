@@ -38,7 +38,7 @@ The increasing importance of open-source and third-party software is also visibl
 
 Taken together, the existing literature indicates two parallel developments: the overall volume and functional significance of software within vehicles are increasing, while open-source and externally developed components are becoming an increasingly relevant part of the automotive software ecosystem. However, the literature primarily describes these developments at an aggregated level. The following analyses therefore examine whether these trends can also be observed directly in publicly available \ac{OSS} disclosures from automotive manufacturers and in the evolution of \ac{AAOS} between versions 11 and 17.
 
-\subsection{Analysis of \ac{AAOS} Versions 11--17}
+\subsection{Analysis of AAOS Versions 11--17}
 \label{impl:aaos}
 
 To complement the findings from existing literature with an empirical analysis, \ac{AAOS} versions 11 through 17 were examined with regard to their software composition and known vulnerability exposure. The objective of this analysis is to investigate whether the evolution of \ac{AAOS} provides observable evidence for an increasing number and diversity of software components and to assess how the associated vulnerability landscape develops \ac{OSS} different \ac{AAOS} generations.
@@ -169,7 +169,7 @@ The presented results must nevertheless be interpreted within the limitations of
 
 Finally, this \ac{AAOS} analysis should therefore be understood as a platform-level analysis rather than as a complete inventory of production-vehicle software. Although the increasing number of unique packages provides evidence for an expanding software ecosystem within the Android-based automotive platform, additional software is introduced through \ac{OEM}-specific integration and supplier developed components. Section~\ref{impl:oss} therefore complements the \ac{AAOS} analysis by examining \ac{OSS} disclosures from Mercedes-Benz S-Class vehicles in order to investigate the software components that become visible at the vehicle-manufacturer level.
 
-\subsection{Analysis of \ac{OSS} Disclosures in Mercedes-Benz S-Class Vehicles}
+\subsection{Analysis of OSS Disclosures in Mercedes-Benz S-Class Vehicles}
 \label{impl:oss}
 
 The preceding analysis of \ac{AAOS} provides a reproducible view of the
@@ -226,7 +226,7 @@ that are no longer accessible through the current online service. The comparativ
 therefore restricted to the three generations for which documentation could be obtained using a
 consistent retrieval process.
 
-\subsubsection{Evolution of the Disclosed \ac{FOSS} Footprint}
+\subsubsection{Evolution of the Disclosed FOSS Footprint}
 \label{impl:oss-footprint}
 
 To investigate how the observable \ac{OSS} footprint evolved across successive
@@ -396,7 +396,7 @@ two independent indicators supporting the broader literature-based observation t
 \ac{OSS} is becoming an increasingly significant part of modern automotive
 software ecosystems.
 
-\section{Protection Strategies for Modern \acp{SDV}}
+\section{Protection Strategies for Modern SDVs}
 \label{protstrat}
 The increasing software complexity and connectivity of modern \ac{SDV} have significantly expanded the automotive attack surface, making cybersecurity a critical aspect throughout the entire vehicle lifecycle. Cyberattacks can target various stages of the automotive software supply chain, ranging from the development of software components and third-party libraries to \ac{OTA} updates and runtime communication within the vehicle. Traditional perimeter-based security mechanisms are no longer sufficient to protect these highly interconnected systems.
 
@@ -422,7 +422,7 @@ Supply chain security must continue after software has been integrated into a ve
 
 A secure automotive software supply chain therefore depends on several complementary capabilities: component transparency through maintained \acp{SBOM}, governance and information exchange \ac{OSS} supplier boundaries, protected development and build environments, verifiable artifact provenance, cryptographic integrity protection, and continuous vulnerability management. No single mechanism can prevent all forms of supply chain compromise. Their integration establishes the trusted foundation required for the subsequent protection strategies discussed in this chapter, including Security-by-Design, secure software deployment, runtime monitoring, and resilient \ac{SDV} architectures.
 
-\subsection{Security-by-Design Throughout the \ac{SDV} Lifecycle}
+\subsection{Security-by-Design Throughout the SDV Lifecycle}
 \label{impl:sbd}
 
 As modern \acp{SDV} rely on millions of lines of code and frequent software updates, cybersecurity can no longer be considered an additional feature implemented after development. Instead, security must be integrated into every phase of the \ac{SDLC}, from requirements engineering and software architecture to implementation, testing, deployment, and maintenance. This Security-by-Design approach aims to identify and mitigate security risks as early as possible, thereby reducing both the likelihood and impact of vulnerabilities throughout the vehicle lifecycle.
@@ -441,7 +441,7 @@ Because \acp{SDV} continuously receive new software features and security patche
 
 By continuously validating software components, monitoring newly disclosed vulnerabilities, and integrating security feedback into future software releases, manufacturers can respond more rapidly to emerging threats while maintaining the cybersecurity posture of deployed vehicles. This continuous approach complements the Security-by-Design philosophy by ensuring that cybersecurity remains an ongoing engineering activity rather than a one-time development task.
 
-\subsection{Secure Software Deployment and \ac{OTA} Updates}
+\subsection{Secure Software Deployment and OTA Updates}
 \label{impl:ota}
 
 Software deployment represents one of the most security-critical phases within the \ac{SDV} lifecycle. Unlike traditional vehicles, \acp{SDV} continuously receive new software features, security patches, and functional improvements through \ac{OTA} updates. While \ac{OTA} technology significantly reduces maintenance costs and enables rapid vulnerability remediation, it also introduces new attack vectors that may allow adversaries to compromise software integrity, distribute malicious firmware, or manipulate update processes. Consequently, secure software deployment has become an essential component of automotive cybersecurity.
@@ -473,7 +473,7 @@ The results of security monitoring must ultimately be connected to structured vu
 
 Runtime protection and continuous monitoring therefore form an essential layer of a defense-in-depth strategy for \acp{SDV}. In-vehicle detection mechanisms provide immediate visibility into suspicious communication, while centralized \ac{VSOC} capabilities enable fleet-wide correlation, threat analysis, and coordinated incident response. Nevertheless, the resilience of these mechanisms must be assessed continuously, as detection systems themselves may become targets of increasingly sophisticated attackers \cite{10.1145/3737294, 10.1145/3658644.3690267, 10933699}.
 
-\subsection{Secure \ac{SDV} Architecture}
+\subsection{Secure SDV Architecture}
 \label{impl:secarch}
 The transition toward \acp{SDV} is accompanied by a fundamental change in vehicle architecture. Traditionally, individual vehicle functions were implemented on numerous dedicated \acp{ECU}. In contrast, modern \ac{SDV} architectures increasingly consolidate software functions on centralized or zonal computing platforms and connect them through high-performance communication networks. This consolidation enables greater software flexibility, reusable vehicle functions, and continuous feature development. At the same time, the increasing interconnection of software components, communication interfaces, and external services creates additional dependencies and enlarges the potential attack surface \cite{Ilg:asys}.
 
